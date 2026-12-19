@@ -104,6 +104,11 @@
   --cz-verre-fond: rgb(181 179 255 / 0.1);
   --cz-verre-bord: rgb(255 255 255 / 0.2);
 
+  /* ---------- Voiles (blanc et navy de la palette, rendus translucides) ---------- */
+  --cz-voile-blanc: rgb(255 255 255 / 0.72);      /* #FFFFFF à 72 % */
+  --cz-voile-blanc-fort: rgb(255 255 255 / 0.86); /* barre de la version simple */
+  --cz-voile-nuit: rgb(17 12 43 / 0.45);          /* #110C2B à 45 % : fond du plan */
+
   /* ---------- Boutons ---------- */
   --cz-bouton-padding: 12px 24px;     /* 0.75em 1.5em */
   --cz-bouton-bord: 2px;              /* --btn-outline-border-width */

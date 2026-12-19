@@ -95,6 +95,14 @@ Les fichiers de polices du rapport ne sont **pas** copiés de codaza.fr : ce son
 | `--cz-verre-flou` | `blur(16px) saturate(180%)` | style en ligne : `backdrop-filter` des cartes du héros |
 | `--cz-verre-fond`, `--cz-verre-bord` | `rgb(181 179 255 / .1)`, `rgb(255 255 255 / .2)` | style calculé des cartes en verre du héros (« 4,7/5 », « +200 ») |
 
+### Voiles translucides
+
+`--cz-voile-blanc` (blanc à 72 %), `--cz-voile-blanc-fort` (blanc à 86 %) et `--cz-voile-nuit` (`#110C2B` à 45 %) : ce sont des couleurs de la palette avec de la transparence, pour les cartes posées sur la scène 3D, la barre de la version simple et le fond du plan. Elles reprennent le principe des cartes en verre du héros de codaza.fr.
+
+### Matières de la scène 3D
+
+Les variables `--3d-*` (fin de `design-tokens.css`) ne créent aucune couleur : chacune pointe vers une couleur ci-dessus (murs `#EDEBF9`, soubassement `#E6E5FF`, sol navy `#110C2B`, portes `#827DFF`, cadres `#38278B`, plaques navy avec texte blanc, accents mauves `#D283FF`, lumières `#D3D1FF`, brouillard `#EDEBF9`). `js/scene.js` les lit au chargement.
+
 ### Boutons
 
 - **Principal** : pilule, fond `--cz-degrade-bouton`, texte blanc, Plus Jakarta Sans 600 16 px, padding 12 px 24 px ; au survol `--cz-degrade-bouton-survol`.
