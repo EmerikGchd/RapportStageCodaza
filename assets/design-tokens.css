@@ -98,6 +98,8 @@
   --cz-ombre-douce: 0 10px 24px -16px rgb(17 12 43 / 0.35);
   --cz-ombre-contour: 0 0 0 1px rgb(17 12 43 / 0.08);
   --cz-ombre-l: 0 0 60px rgb(0 0 0 / 0.2);      /* --box-shadow-l */
+  --cz-ombre-neon: 0 0 0 1px rgb(130 125 255 / 0.5), 0 8px 32px -4px rgb(130 125 255 / 0.65); /* lueur #827DFF */
+  --cz-ombre-neon-mauve: 0 10px 40px -6px rgb(210 131 255 / 0.55);                          /* lueur #D283FF */
 
   /* ---------- Verre dépoli (cartes du héros) ---------- */
   --cz-verre-flou: blur(16px) saturate(180%);
@@ -108,6 +110,8 @@
   --cz-voile-blanc: rgb(255 255 255 / 0.72);      /* #FFFFFF à 72 % */
   --cz-voile-blanc-fort: rgb(255 255 255 / 0.86); /* barre de la version simple */
   --cz-voile-nuit: rgb(17 12 43 / 0.45);          /* #110C2B à 45 % : fond du plan */
+  --cz-voile-nuit-fort: rgb(17 12 43 / 0.62);     /* #110C2B à 62 % : barre sur la scène */
+  --cz-voile-violet: rgb(130 125 255 / 0.16);     /* #827DFF à 16 % */
 
   /* ---------- Boutons ---------- */
   --cz-bouton-padding: 12px 24px;     /* 0.75em 1.5em */
@@ -126,12 +130,14 @@
   --trait: var(--cz-trait);
   --focus: var(--cz-primary-semi-light);
 
-  /* ---------- Matières de la scène 3D (lues par js/scene.js) ---------- */
-  --3d-mur: var(--cz-base-ultra-light);
-  --3d-mur-bas: var(--cz-primary-ultra-light);
+  /* ---------- Matières de la scène 3D (lues par js/scene.js) ----------
+     Le couloir reprend la « section sombre » de codaza.fr (navy + lueurs violettes,
+     mauves et roses) ; les salles reprennent le blanc et le lavande du héros. */
+  --3d-mur: var(--cz-base-dark);
+  --3d-mur-bas: var(--cz-base);
   --3d-sol: var(--cz-base);
-  --3d-sol-reflet: var(--cz-base-dark);
-  --3d-plafond: var(--cz-blanc);
+  --3d-sol-reflet: var(--cz-primary-dark);
+  --3d-plafond: var(--cz-base);
   --3d-porte: var(--cz-primary);
   --3d-porte-cadre: var(--cz-base-semi-dark);
   --3d-plaque: var(--cz-base);
@@ -139,7 +145,16 @@
   --3d-mobilier: var(--cz-blanc);
   --3d-mobilier-sombre: var(--cz-base-dark);
   --3d-accent-chaud: var(--cz-lueur-mauve);
+  --3d-neon: var(--cz-primary);
+  --3d-neon-vif: var(--cz-primary-hover);
+  --3d-neon-chaud: var(--cz-lueur-mauve);
+  --3d-neon-rose: var(--cz-lueur-rose);
+  --3d-lueur: var(--cz-lueur-violette);
   --3d-lumiere: var(--cz-primary-hover);
   --3d-lumiere-ambiante: var(--cz-primary-ultra-light);
-  --3d-brouillard: var(--cz-base-ultra-light);
+  --3d-brouillard: var(--cz-base);
+  --3d-salle-mur: var(--cz-base-ultra-light);
+  --3d-salle-bas: var(--cz-primary-ultra-light);
+  --3d-salle-sol: var(--cz-base-light);
+  --3d-salle-plafond: var(--cz-blanc);
 }

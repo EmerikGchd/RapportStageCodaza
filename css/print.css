@@ -1,0 +1,183 @@
+/* Mise en pages du PDF (print.html). Couleurs et polices : assets/design-tokens.css uniquement. */
+
+@page {
+  size: A4;
+  margin: 24mm 20mm 22mm 20mm;
+  @top-left {
+    content: var(--entete-gauche);
+    font-family: var(--cz-police-titre);
+    font-size: 8pt;
+    color: var(--cz-encre-douce);
+    vertical-align: bottom;
+    padding-bottom: 4mm;
+    border-bottom: 0.4pt solid var(--cz-primary-light);
+  }
+  @top-right {
+    content: var(--entete-droite);
+    font-family: var(--cz-police-titre);
+    font-size: 8pt;
+    color: var(--cz-encre-douce);
+    vertical-align: bottom;
+    padding-bottom: 4mm;
+    border-bottom: 0.4pt solid var(--cz-primary-light);
+  }
+  @bottom-left {
+    content: var(--pied-gauche);
+    font-family: var(--cz-police-texte);
+    font-size: 7.5pt;
+    color: var(--cz-texte-doux);
+    vertical-align: top;
+    padding-top: 4mm;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: var(--cz-police-titre);
+    font-size: 8.5pt;
+    color: var(--cz-base-semi-dark);
+    vertical-align: top;
+    padding-top: 4mm;
+  }
+}
+@page :first {
+  margin: 0;
+  @top-left { content: none; border: 0; }
+  @top-right { content: none; border: 0; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+html { background: var(--cz-blanc); }
+body.imprimable {
+  font-size: 10.5pt;
+  line-height: 1.5;
+  color: var(--cz-texte-fort);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media screen {
+  body.imprimable { max-width: 210mm; margin: 0 auto; padding: 0 20mm; background: var(--cz-blanc); }
+  .garde { margin: 0 -20mm; }
+}
+
+/* ---------- Page de garde ---------- */
+.garde {
+  height: 297mm;
+  padding: 22mm 22mm 20mm;
+  display: flex; flex-direction: column;
+  background: var(--cz-degrade-halo);
+  break-after: page;
+}
+.garde-marque { font-size: 22pt; }
+.garde-logo { height: 12mm; width: auto; align-self: flex-start; }
+.garde-centre { margin: auto 0; }
+.garde h1 { font-size: 30pt; line-height: 1.1; margin: 4mm 0 6mm; max-width: 150mm; }
+.garde .accroche { font-size: 13pt; max-width: 140mm; }
+.garde-infos {
+  margin: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 10mm;
+  padding: 7mm 8mm;
+  border-radius: var(--cz-rayon-l);
+  background: var(--cz-voile-blanc);
+  border: 0.6pt solid var(--cz-verre-bord);
+  font-size: 9.5pt;
+}
+.garde-infos dt {
+  font-family: var(--cz-police-titre);
+  text-transform: uppercase; letter-spacing: var(--cz-surtitre-espacement);
+  font-size: 7.5pt; color: var(--accent-texte);
+}
+.garde-infos dd { margin: 0.5mm 0 0; color: var(--cz-base); }
+
+/* ---------- Sommaire ---------- */
+.sommaire-imprime { break-after: page; }
+.sommaire-imprime h2 {
+  font-size: 22pt; margin: 0 0 8mm;
+  background: var(--cz-degrade-titre); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sommaire-imprime ol { list-style: none; margin: 0; padding: 0; }
+.sommaire-imprime li { border-bottom: 0.4pt solid var(--cz-trait); }
+.sommaire-imprime a {
+  display: flex; align-items: baseline; gap: 3mm;
+  padding: 2.6mm 0;
+  color: var(--cz-base); text-decoration: none;
+}
+.som-num { width: 8mm; font-family: var(--cz-police-titre); color: var(--cz-primary); font-size: 11pt; }
+.som-titre { font-family: var(--cz-police-titre); font-weight: var(--cz-graisse-titre); font-size: 11pt; }
+.som-points { flex: 1; border-bottom: 1pt dotted var(--cz-primary-light); transform: translateY(-1mm); }
+.som-page { min-width: 8mm; text-align: right; font-family: var(--cz-police-titre); color: var(--cz-base-semi-dark); }
+
+/* ---------- Parties ---------- */
+.partie { break-before: page; }
+.partie-entete { margin-bottom: 6mm; padding-bottom: 4mm; border-bottom: 1.2pt solid var(--cz-primary-light); }
+.partie-titre {
+  font-size: 20pt; line-height: 1.15; margin: 1.5mm 0 2.5mm;
+  background: var(--cz-degrade-titre); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.partie-num { color: inherit; }
+.partie .accroche { font-size: 11.5pt; margin: 0; }
+.salle-corps > * + * { margin-top: 3.2mm; }
+.salle-corps p, .liste li, .exemple dd, .panne dd, .competences td, .etape p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.salle-corps h3 { font-size: 13pt; margin: 6mm 0 1.5mm; break-after: avoid; }
+.salle-corps h4 { font-size: 11pt; break-after: avoid; }
+.liste-titre { break-after: avoid; }
+.liste li { margin: 1.2mm 0; }
+.liste li::before { top: 0.55em; width: 0.42em; height: 0.42em; }
+code { font-size: 0.85em; }
+
+.chiffres { grid-template-columns: repeat(auto-fit, minmax(34mm, 1fr)); gap: 3mm; break-inside: avoid; }
+.chiffre { padding: 3mm 3.5mm; }
+.chiffre-valeur { font-size: 17pt; }
+.chiffre-libelle { font-size: 8.5pt; }
+
+.etape { break-inside: avoid; grid-template-columns: 8mm 1fr; gap: 3mm; }
+.etape-num { width: 7mm; height: 7mm; font-size: 9pt; }
+
+.exemple, .encadre, .panne, .schema, .cascade-niveau, .orga-carte, .pipeline-noeud { break-inside: avoid; }
+.exemple { padding: 4mm 5mm; }
+.panne { padding: 4mm 5mm; box-shadow: none; }
+.panne dl > div { grid-template-columns: 20mm 1fr; }
+
+.competences table { font-size: 9pt; }
+.competences tr { break-inside: avoid; }
+.competences th, .competences td { padding: 2mm 1.5mm; }
+
+.pipeline-chaine { grid-template-columns: repeat(4, 1fr); gap: 4mm 6mm; }
+.pipeline-noeud:not(:last-child)::after { right: -4.6mm; }
+.pipeline-noeud:nth-child(4)::after { content: none; }
+.pipeline-noeud a { padding: 3mm; border-width: 1.2pt; }
+.pipeline-label { font-size: 10pt; }
+.pipeline-outil { font-size: 8pt; }
+.pipeline-commande { font-size: 7pt; }
+
+.orga-enfants { grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.orga-carte { min-width: 0; padding: 3mm; }
+.orga-racine .orga-carte { width: 70mm; }
+
+.schema figcaption { font-size: 8.5pt; }
+mark.a-completer { outline-width: 0.6pt; }
+a { color: inherit; text-decoration: none; }
+
+/* Page de garde de nuit : la section sombre de codaza.fr. */
+.garde { background: var(--cz-degrade-sombre); background-size: 100% 150%; background-position: 50% 0; color: var(--cz-base-light); position: relative; overflow: hidden; }
+.garde-haut { display: flex; justify-content: space-between; align-items: flex-start; }
+.garde .marque-texte { color: var(--cz-blanc); }
+.garde-etoile { width: 16mm; height: 16mm; fill: var(--cz-primary); filter: drop-shadow(0 0 4mm var(--cz-primary)); }
+.garde .surtitre { color: var(--cz-primary-light); }
+.garde h1 { background: var(--cz-degrade-clair); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.garde .accroche { color: var(--cz-base-ultra-light); }
+.garde-infos { background: var(--cz-voile-violet); border-color: var(--cz-voile-violet); }
+.garde-infos dt { color: var(--cz-primary-light); }
+.garde-infos dd { color: var(--cz-blanc); }
+
+/* Les dégradés en « background-clip: text » laissent un cadre parasite dans le PDF :
+   à l'impression, les titres passent en couleur pleine de la palette. */
+.imprimable h1, .imprimable h2, .imprimable .salle-titre, .imprimable .chiffre-valeur {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: var(--cz-base);
+}
+.imprimable .chiffre-valeur { color: var(--cz-primary-dark); }
+.imprimable .garde h1 { color: var(--cz-blanc); }

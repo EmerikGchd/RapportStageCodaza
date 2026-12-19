@@ -94,6 +94,7 @@ function construireSimple() {
     <nav class="sommaire" aria-labelledby="sommaire-titre">
       <h2 id="sommaire-titre">Sommaire</h2>
       <ol>${sommaire}</ol>
+      <p class="sommaire-pdf"><a href="${echapper(meta.pdf)}" download>↓ Le rapport complet en PDF</a></p>
     </nav>
     ${salles.map((s) => `<section class="simple-salle" id="${s.id}">${rendreSalle(s, ctx)}</section>`).join("")}
     <footer class="simple-pied"><p>${enLigne(nom)} · ${enLigne(meta.formation)} · ${enLigne(meta.etablissement)}</p></footer>`;
@@ -125,6 +126,11 @@ async function demarrer3D() {
   $("hero-titre").textContent = meta.titreSite;
   $("hero-accroche").textContent = salles[0].accroche;
   $("hero-infos").textContent = `${nom} · ${meta.entreprise}, ${meta.entrepriseDescription} · ${meta.dates.texte}`;
+  // Cartes de chiffres en verre, comme dans le héros de codaza.fr (chiffres de la salle de réunion).
+  const chiffresHero = salles.find((s) => s.id === "reunion")?.blocs.find((b) => b.type === "chiffres")?.items.slice(0, 3) ?? [];
+  $("hero-chiffres").innerHTML = chiffresHero
+    .map((c) => `<li><span class="hero-chiffre-valeur">${enLigne(c.valeur)}</span><span class="hero-chiffre-libelle">${enLigne(c.libelle)}</span></li>`)
+    .join("");
 
   const etat = { k: -1, panneau: false, occupe: false, programme: false };
   const pasDefilement = () => Math.max(320, innerHeight * 0.8);
@@ -135,6 +141,7 @@ async function demarrer3D() {
     canvas,
     salles,
     mobile,
+    qualiteFixe: new URLSearchParams(location.search).has("qualite-haute"),
     onProgression(s) {
       barre.style.transform = `scaleX(${(s / dernier).toFixed(4)})`;
       const k = Math.round(s);

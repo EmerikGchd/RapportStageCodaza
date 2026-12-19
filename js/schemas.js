@@ -29,7 +29,7 @@ export function schemaPipeline(p, ctx) {
           <span class="pipeline-label">${enLigne(n.label)}</span>
           <span class="pipeline-outil">${enLigne(n.outil)}</span>
           <code class="pipeline-commande">${enLigne(n.commande)}</code>
-          <span class="pipeline-salle">Salle ${numero(n.salle)}</span>
+          <span class="pipeline-salle">${ctx.imprime ? "Partie " + Number(numero(n.salle)) : "Salle " + numero(n.salle)}</span>
         </a>
       </li>`
     )

@@ -1,0 +1,15 @@
+{
+  "name": "rapport-stage-codaza",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rapport de stage d'Emerik Guichard chez Codaza : site 3D statique et version PDF.",
+  "type": "module",
+  "scripts": {
+    "pdf": "node scripts/generer-pdf.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "pdf-lib": "1.17.1",
+    "playwright": "1.63.0"
+  }
+}

@@ -497,3 +497,158 @@ html:not(.chargement) .chargement-ecran { opacity: 0; visibility: hidden; }
 @media (pointer: coarse) {
   .bouton kbd, .aide kbd { display: none; }
 }
+
+/* =====================================================================
+   Signature Codaza : sections sombres lumineuses, verre, étoiles, néons
+   ===================================================================== */
+
+/* Étoiles décoratives (motif de codaza.fr). */
+.etoile-deco { position: absolute; width: 2.2rem; height: 2.2rem; fill: var(--cz-primary); pointer-events: none; }
+.etoile-1 { top: -1.1rem; right: 2.2rem; width: 2.6rem; height: 2.6rem; filter: drop-shadow(0 0 12px var(--cz-primary)); animation: scintille 4s ease-in-out infinite; }
+.etoile-2 { top: 1.4rem; right: 0.9rem; width: 1.2rem; height: 1.2rem; fill: var(--cz-lueur-mauve); animation: scintille 4s 1.3s ease-in-out infinite; }
+@keyframes scintille { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(0.8) rotate(20deg); opacity: 0.75; } }
+.pastille {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  padding: 5px 12px; border-radius: var(--cz-rayon-pilule);
+  background: var(--cz-primary-ultra-light);
+  border: 1px solid var(--cz-primary-light);
+}
+.pastille::before {
+  content: ""; width: 0.55em; height: 0.55em; rotate: 45deg; border-radius: 2px;
+  background: var(--cz-primary);
+}
+
+/* Interface posée sur le couloir sombre. */
+html.mode-3d .barre .marque-texte { color: var(--cz-blanc); }
+html.mode-3d .barre-lieu { background: var(--cz-voile-nuit-fort); color: var(--cz-blanc); border-color: var(--cz-voile-violet); }
+html.mode-3d .barre .bouton-verre { background: var(--cz-voile-nuit-fort); color: var(--cz-blanc); border-color: var(--cz-voile-violet); }
+html.mode-3d .barre .bouton-verre:hover { background: var(--cz-base-semi-dark); }
+html.mode-3d .barre .bouton-principal { box-shadow: var(--cz-ombre-neon); }
+html.mode-3d .progression span { background: linear-gradient(90deg, var(--cz-primary), var(--cz-lueur-mauve), var(--cz-lueur-rose)); box-shadow: var(--cz-ombre-neon-mauve); }
+
+/* Héros : carte en verre clair, halo violet, chiffres en verre. */
+.hero { overflow: visible; box-shadow: var(--cz-ombre-neon), var(--cz-ombre-douce); }
+.hero::after {
+  content: ""; position: absolute; inset: auto 8% -1px 8%; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--cz-lueur-mauve), var(--cz-primary), transparent);
+}
+.hero h1 { margin-top: 0.4em; }
+.hero-chiffres { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.hero-chiffres li {
+  display: flex; flex-direction: column; gap: 0.15rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--cz-rayon-m);
+  background: var(--cz-degrade-clair);
+  border: 1px solid var(--cz-verre-bord);
+}
+.hero-chiffre-valeur { font-family: var(--cz-police-titre); font-weight: var(--cz-graisse-titre); font-size: 1.5rem; line-height: 1; color: var(--cz-base-semi-dark); }
+.hero-chiffre-libelle { font-size: 0.72rem; line-height: 1.25; color: var(--cz-encre-douce); }
+
+/* Bouton « Entrer » : pilule lumineuse. */
+.entrer { background: var(--cz-voile-nuit-fort); border-color: var(--cz-voile-violet); box-shadow: var(--cz-ombre-neon-mauve); }
+.entrer .aide { color: var(--cz-base-light); }
+#btn-entrer { box-shadow: var(--cz-ombre-neon); }
+
+/* En-tête de salle : la « section sombre » de codaza.fr, avec sa lueur rose / mauve / violette. */
+.salle-entete {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--cz-rayon-l);
+  background: var(--cz-degrade-sombre);
+  background-size: 100% 260%;
+  background-position: 50% 0;
+  color: var(--cz-base-light);
+}
+.salle-entete::before {
+  content: ""; position: absolute; z-index: -1; right: -3rem; top: -3rem; width: 12rem; height: 12rem;
+  border: 1px solid var(--cz-voile-violet); border-radius: 50%;
+  box-shadow: 0 0 0 2.2rem var(--cz-voile-violet) inset;
+  opacity: 0.6;
+}
+.salle-entete::after {
+  content: ""; position: absolute; right: 1.6rem; top: 1.4rem; width: 1.6rem; height: 1.6rem;
+  background: var(--cz-primary);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 8px var(--cz-primary));
+}
+.salle-entete .surtitre { color: var(--cz-primary-light); }
+.salle-entete .salle-titre { background: var(--cz-degrade-clair); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.salle-entete .accroche { color: var(--cz-base-light); margin: 0; }
+.panneau-contenu .salle-entete { margin: calc(-1 * clamp(1.25rem, 3vw, 2.5rem)) calc(-1 * clamp(1.25rem, 3vw, 2.5rem)) 1.75rem; border-radius: 0; }
+
+/* Le panneau : bord lumineux. */
+.panneau { box-shadow: var(--cz-ombre-neon), var(--cz-ombre-l); border-color: var(--cz-primary-light); }
+.panneau-haut { background: var(--cz-base); border-bottom-color: var(--cz-base-semi-dark); }
+.panneau-haut .bouton-secondaire { background: transparent; color: var(--cz-blanc); border-color: var(--cz-primary); }
+.panneau-haut .bouton-secondaire:hover { background: var(--cz-base-semi-dark); }
+
+/* Intertitres : petit losange violet, comme les puces du site. */
+.salle-corps h3 { display: flex; align-items: center; gap: 0.6rem; }
+.salle-corps h3::before {
+  content: ""; flex: none; width: 0.6rem; height: 0.6rem; rotate: 45deg; border-radius: 2px;
+  background: var(--cz-degrade-bouton); box-shadow: 0 0 10px var(--cz-primary);
+}
+
+/* Chiffres : cartes plus marquées. */
+.chiffre { position: relative; overflow: hidden; border-color: var(--cz-primary-light); }
+.chiffre::after {
+  content: ""; position: absolute; right: -1.2rem; bottom: -1.2rem; width: 4rem; height: 4rem; border-radius: 50%;
+  background: radial-gradient(circle, var(--cz-lueur-mauve), transparent 70%); opacity: 0.35;
+}
+.chiffre-valeur { background: var(--cz-degrade-titre); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Chargement : la nuit Codaza. */
+.chargement-ecran { background: var(--cz-degrade-sombre); background-size: 100% 180%; }
+.chargement-ecran .marque-texte { color: var(--cz-blanc); }
+.chargement-texte { color: var(--cz-base-light); }
+.etoile-chargement { position: static; width: 3rem; height: 3rem; filter: drop-shadow(0 0 16px var(--cz-primary)); animation: tourne 2.4s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+/* Version simple : sections espacées comme des cartes. */
+.simple-salle .salle-entete { margin-bottom: 1.75rem; }
+.simple-hero { position: relative; overflow: hidden; }
+.simple-hero::after {
+  content: ""; position: absolute; right: 8%; top: 18%; width: 3rem; height: 3rem;
+  background: var(--cz-primary);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 14px var(--cz-primary));
+}
+@media (max-width: 640px) {
+  .hero-chiffres { gap: 0.4rem; }
+  .hero-chiffre-valeur { font-size: 1.2rem; }
+  .etoile-1 { right: 1rem; }
+}
+
+/* Héros sombre (section sombre de codaza.fr) posé sur le couloir. */
+.hero {
+  background: var(--cz-voile-nuit-fort);
+  border-color: var(--cz-voile-violet);
+  color: var(--cz-base-light);
+}
+.hero h1 { background: var(--cz-degrade-clair); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .accroche { color: var(--cz-base-ultra-light); }
+.hero-infos { color: var(--cz-base-light); }
+.hero .aide { color: var(--cz-base-light); }
+.hero .pastille { background: var(--cz-voile-violet); border-color: var(--cz-voile-violet); color: var(--cz-primary-light); }
+.hero-chiffres li { background: var(--cz-voile-violet); border-color: var(--cz-voile-violet); }
+.hero-chiffre-valeur { background: var(--cz-degrade-clair); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-chiffre-libelle { color: var(--cz-base-light); }
+.hero .bouton-secondaire { background: transparent; color: var(--cz-blanc); border-color: var(--cz-primary); }
+.hero .bouton-secondaire:hover { background: var(--cz-base-semi-dark); }
+html.mode-3d .barre .marque {
+  padding: 4px 14px; border-radius: var(--cz-rayon-pilule);
+  background: var(--cz-voile-nuit-fort); border: 1px solid var(--cz-voile-violet);
+  backdrop-filter: var(--cz-verre-flou); -webkit-backdrop-filter: var(--cz-verre-flou);
+}
+html.mode-3d .barre .marque-texte { font-size: 1.35rem; }
+
+/* Version simple : héros de nuit, comme la section sombre de codaza.fr. */
+.simple-hero { background: var(--cz-degrade-sombre); background-size: 100% 230%; color: var(--cz-base-light); }
+.simple-hero .surtitre { color: var(--cz-primary-light); }
+.simple-hero h1 { background: var(--cz-degrade-clair); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.simple-hero .accroche { color: var(--cz-base-ultra-light); }
+.simple-hero .hero-infos { color: var(--cz-base-light); }
+.simple-hero .bouton-principal { box-shadow: var(--cz-ombre-neon); }
+.simple-hero .bouton-secondaire { background: transparent; color: var(--cz-blanc); border-color: var(--cz-primary); }
+.sommaire-pdf { margin-top: 1rem; }
+.sommaire-pdf a { font-family: var(--cz-police-titre); font-weight: 600; color: var(--cz-primary-dark); }

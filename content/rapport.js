@@ -80,6 +80,7 @@ export const salles = [
   // -------------------------------------------------------------------------
   {
     id: "hall",
+    imprimer: false, // dans le PDF, la page de garde remplace le hall
     plaque: "Hall",
     titre: "Rapport de stage",
     accroche: "Trois semaines chez Codaza pour automatiser la prospection des entreprises locales.",
@@ -727,6 +728,7 @@ export const salles = [
   // -------------------------------------------------------------------------
   {
     id: "sortie",
+    titreImprime: "Remerciements", // titre utilisé dans le PDF
     plaque: "Sortie",
     titre: "Merci de votre visite",
     accroche: "Le rapport complet, en version imprimable.",

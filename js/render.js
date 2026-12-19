@@ -63,7 +63,10 @@ function bloc(b, ctx) {
           const lignes = bl.items
             .map((i) => {
               const s = ctx.salles.find((x) => x.id === i.salle);
-              const ou = s ? `<span class="competence-salle">→ ${lienSalle(s.id, enLigne(s.plaque))}</span>` : "";
+              const n = ctx.salles.indexOf(s);
+              const ou = !s ? "" : ctx.imprime
+                ? `<span class="competence-salle">→ partie ${n}</span>`
+                : `<span class="competence-salle">→ ${lienSalle(s.id, enLigne(s.plaque))}</span>`;
               return `<tr><th scope="row">${enLigne(i.competence)}</th><td>${enLigne(i.realisation)} ${ou}</td></tr>`;
             })
             .join("");
@@ -71,6 +74,7 @@ function bloc(b, ctx) {
         })
         .join("");
     case "telechargement":
+      if (ctx.imprime) return "";
       return `<p class="telechargement"><a class="bouton bouton-principal" href="${echapper(ctx.meta.pdf)}" download>Télécharger le rapport (PDF)</a></p>`;
     default:
       return "";
