@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charte Codaza : aperçu des tokens</title>
+<link rel="stylesheet" href="assets/design-tokens.css">
+<style>
+  body { margin:0; font-family:var(--cz-police-texte); color:var(--cz-texte); background:var(--cz-blanc); }
+  .hero { background:var(--cz-degrade-halo); padding:48px 56px 56px; }
+  .sur { font-family:var(--cz-police-titre); text-transform:uppercase; letter-spacing:var(--cz-surtitre-espacement); font-size:var(--cz-taille-petit); color:var(--cz-base-semi-dark); }
+  h1,h2 { font-family:var(--cz-police-titre); font-weight:var(--cz-graisse-titre); line-height:var(--cz-interligne-titre); margin:.2em 0;
+    background:var(--cz-degrade-titre); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1 { font-size:var(--cz-taille-h1); } h2 { font-size:var(--cz-taille-h3); margin-top:28px; }
+  .btns { display:flex; gap:16px; margin-top:20px; }
+  .b { font-weight:var(--cz-graisse-bouton); padding:var(--cz-bouton-padding); border-radius:var(--cz-rayon-pilule); }
+  .b1 { background:var(--cz-degrade-bouton); color:var(--cz-blanc); }
+  .b2 { border:var(--cz-bouton-bord) solid var(--cz-primary); color:var(--cz-primary); }
+  .verre { display:inline-block; margin-left:16px; padding:10px 16px; border-radius:var(--cz-rayon-m); background:var(--cz-verre-fond); border:1px solid var(--cz-verre-bord); backdrop-filter:var(--cz-verre-flou); font-family:var(--cz-police-titre); color:var(--cz-base); }
+  main { padding:8px 56px 40px; }
+  .grille { display:grid; grid-template-columns:repeat(9,1fr); gap:10px; }
+  .c { border-radius:var(--cz-rayon-m); overflow:hidden; box-shadow:var(--cz-ombre-contour); font-size:11px; }
+  .c i { display:block; height:56px; } .c span { display:block; padding:6px 8px; line-height:1.3; } .c b { color:var(--cz-base); }
+  .degs { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .degs div { height:70px; border-radius:var(--cz-rayon-carte); display:flex; align-items:flex-end; padding:8px 12px; font-size:11px; color:var(--cz-blanc); }
+  .nuit { background:var(--cz-degrade-sombre); color:var(--cz-blanc); padding:32px 56px; }
+  .nuit p { font-family:var(--cz-police-titre); font-size:var(--cz-taille-h3); margin:0; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="sur">Charte relevée sur codaza.fr</div>
+  <h1>Dans les couloirs de Codaza</h1>
+  <p>Space Grotesk 500 pour les titres (dégradé navy → violet), Plus Jakarta Sans 400 / 600 pour le texte.</p>
+  <div class="btns"><span class="b b1">Bouton principal</span><span class="b b2">Bouton secondaire</span><span class="verre">Carte en verre · 616 fiches</span></div>
+</section>
+<main>
+  <h2>Couleurs</h2>
+  <div class="grille" id="g"></div>
+  <h2>Dégradés</h2>
+  <div class="degs">
+    <div style="background:var(--cz-degrade-titre)">titre</div>
+    <div style="background:var(--cz-degrade-bouton)">bouton</div>
+    <div style="background:var(--cz-degrade-bouton-survol)">bouton survol</div>
+    <div style="background:var(--cz-degrade-nuit)">nuit</div>
+  </div>
+</main>
+<section class="nuit"><p>Section sombre : lueur violette, mauve et rose</p></section>
+<script>
+  const noms = ["primary","primary-semi-light","primary-light","primary-hover","primary-ultra-light","primary-dark","base","base-dark","base-semi-dark","base-semi-light","base-light","base-ultra-light","violet-profond","violet-moyen","lueur-violette","lueur-mauve","lueur-rose","lavande","blanc","texte","texte-fort","texte-doux","encre-douce","neutre","gris-clair","trait","etoile"];
+  const cs = getComputedStyle(document.documentElement), g = document.getElementById("g");
+  for (const n of noms) { const v = cs.getPropertyValue("--cz-" + n).trim();
+    g.insertAdjacentHTML("beforeend", `<div class="c"><i style="background:var(--cz-${n})"></i><span><b>${n}</b><br>${v}</span></div>`); }
+</script>
+</body>
+</html>

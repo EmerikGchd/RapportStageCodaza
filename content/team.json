@@ -1,0 +1,62 @@
+{
+  "_source": "Équipe relevée sur la page « L'agence » de codaza.fr (/lagence-codaza/, consultée le 19/12/2026) : prénoms et rôles affichés par Codaza. Rôle de chacun dans le projet : historique git et docs d'Acquisition_Auto, et le prompt d'Emerik. Prénoms seulement (site public).",
+  "entreprise": "Codaza",
+  "racine": "nicolas",
+  "personnes": [
+    {
+      "id": "nicolas",
+      "prenom": "Nicolas",
+      "role": "Fondateur",
+      "responsable": null,
+      "dansLeProjet": "Mon tuteur. Il a validé le cadrage, les exceptions au « pas de scraping », le système de score et chaque grande décision (réunions du 10/11, du 13/11, du 18/11, du 23/11, du 25/11).",
+      "tuteur": true
+    },
+    {
+      "id": "louis",
+      "prenom": "Louis",
+      "role": "Directeur artistique",
+      "responsable": "nicolas",
+      "dansLeProjet": "Il a relu le design des pré-audits (retours des 19 et 20/11 : numéros de section en gras, pastilles d'icônes cerclées, espacements)."
+    },
+    {
+      "id": "axel",
+      "prenom": "Axel",
+      "role": "Développeur web",
+      "responsable": "nicolas",
+      "dansLeProjet": "[À COMPLÉTER : rôle éventuel d'Axel dans le projet, sinon laisser vide]"
+    },
+    {
+      "id": "emeric",
+      "prenom": "Emeric",
+      "role": "Responsable marketing",
+      "responsable": "nicolas",
+      "dansLeProjet": "Il a défini avec moi les métiers cibles et les seuils de capacité (niveaux A/B/C)."
+    },
+    {
+      "id": "sahra",
+      "prenom": "Sahra",
+      "role": "Assistante de direction",
+      "responsable": "nicolas",
+      "dansLeProjet": null
+    },
+    {
+      "id": "leeloo",
+      "prenom": "Leeloo",
+      "role": "Assistante de direction",
+      "responsable": "nicolas",
+      "dansLeProjet": null
+    },
+    {
+      "id": "emerik",
+      "prenom": "Emerik",
+      "role": "Stagiaire développeur (BTS SIO SLAM)",
+      "responsable": "nicolas",
+      "dansLeProjet": "Moi : conception et développement d'Acquisition_Auto, du cadrage à la passation.",
+      "moi": true
+    }
+  ],
+  "aCompleter": [
+    "[À COMPLÉTER : liens hiérarchiques réels si l'organisation n'est pas « tout le monde rattaché au fondateur »]",
+    "[À COMPLÉTER : rôle d'Axel dans le projet]"
+  ]
+}

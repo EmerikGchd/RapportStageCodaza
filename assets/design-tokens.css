@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Design tokens du rapport : direction artistique de Codaza
+   --------------------------------------------------------------------------
+   SEUL endroit où une couleur, une police, un rayon ou une ombre est écrit en
+   dur. Tout le reste du site (CSS, 3D, PDF) lit ces variables.
+   Provenance de chaque valeur : DA.md (relevé du 19/12/2026 sur codaza.fr,
+   fichiers automatic.css + automatic-bricks.css + styles en ligne de la page
+   d'accueil, styles calculés par navigateur sur l'accueil et /lp/couvreur/).
+   ========================================================================== */
+
+/* --- Polices (fichiers OFL hébergés dans le dépôt, mêmes graisses que codaza.fr) --- */
+@font-face { font-family: "Space Grotesk"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/space-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  /* ---------- Palette : violet « primary » (automatic.css) ---------- */
+  --cz-primary: #827DFF;              /* --primary */
+  --cz-primary-semi-light: #524DFF;   /* --primary-semi-light */
+  --cz-primary-light: #B5B3FF;        /* --primary-light */
+  --cz-primary-hover: #D3D1FF;        /* --primary-hover */
+  --cz-primary-ultra-light: #E6E5FF;  /* --primary-ultra-light */
+  --cz-primary-dark: #040080;         /* --primary-dark (fond de la section sombre des LP) */
+
+  /* ---------- Palette : navy « base » (automatic.css) ---------- */
+  --cz-base: #110C2B;                 /* --base : titres, boutons, fonds sombres */
+  --cz-base-dark: #281C63;            /* --base-dark */
+  --cz-base-semi-dark: #38278B;       /* --base-semi-dark */
+  --cz-base-semi-light: #8474D8;      /* --base-semi-light */
+  --cz-base-light: #CAC3EE;           /* --base-light */
+  --cz-base-ultra-light: #EDEBF9;     /* --base-ultra-light */
+
+  /* ---------- Violets des dégradés (styles en ligne de codaza.fr) ---------- */
+  --cz-violet-profond: #392891;       /* dégradé du bouton au survol, fond « nuit » */
+  --cz-violet-moyen: #4C39A6;         /* dégradé du bouton au survol */
+  --cz-lueur-violette: #631ED8;       /* halo de la section sombre (/lp/) */
+  --cz-lueur-mauve: #D283FF;          /* halo de la section sombre (/lp/) */
+  --cz-lueur-rose: #FFEEFF;           /* halo de la section sombre (/lp/) */
+  --cz-lavande: #C9C4FF;              /* dégradé blanc → lavande (/lp/) */
+
+  /* ---------- Neutres (automatic.css et styles calculés) ---------- */
+  --cz-blanc: #FFFFFF;                /* --white */
+  --cz-texte: #595959;                /* couleur du corps de texte (--neutral-semi-dark) */
+  --cz-texte-fort: #404040;           /* --neutral-dark */
+  --cz-texte-doux: #A6A6A6;           /* --neutral-semi-light */
+  --cz-encre-douce: #4A4661;          /* texte secondaire des LP (style calculé) */
+  --cz-neutre: #ADADAD;               /* --neutral */
+  --cz-gris-clair: #F7F7F7;           /* --neutral-ultra-light : fond des cartes d'avis */
+  --cz-trait: #DDDEDF;                /* couleur de bordure la plus fréquente (style calculé) */
+  --cz-etoile: #E9A23B;               /* étoiles des avis clients (/lp/) */
+
+  /* ---------- Dégradés ---------- */
+  --cz-degrade-titre: linear-gradient(90deg, var(--cz-base) 0%, var(--cz-primary) 107.58%);
+  --cz-degrade-bouton: radial-gradient(72.94% 72.94% at 50% 0%, var(--cz-primary) 0%, var(--cz-base-semi-dark) 78.74%, var(--cz-base-dark) 91.34%);
+  --cz-degrade-bouton-survol: radial-gradient(72.94% 72.94% at 50% 0%, var(--cz-violet-moyen) 0%, var(--cz-violet-profond) 21.26%, var(--cz-base) 100%);
+  --cz-degrade-sombre: radial-gradient(circle at 50% 0%, var(--cz-base) 45%, var(--cz-lueur-violette) 78%, var(--cz-lueur-mauve) 90%, var(--cz-lueur-rose) 98%);
+  --cz-degrade-nuit: linear-gradient(180deg, var(--cz-base) 0%, var(--cz-violet-profond) 100%);
+  --cz-degrade-clair: linear-gradient(90deg, var(--cz-blanc) 0%, var(--cz-lavande) 100%);
+  /* Halo des en-têtes (sur codaza.fr c'est une image) : recomposé avec les couleurs ci-dessus, voir DA.md. */
+  --cz-degrade-halo:
+    radial-gradient(60% 45% at 50% 100%, color-mix(in srgb, var(--cz-primary) 85%, transparent), transparent 75%),
+    radial-gradient(40% 35% at 90% 95%, color-mix(in srgb, var(--cz-lueur-mauve) 60%, transparent), transparent 75%),
+    linear-gradient(180deg, var(--cz-blanc) 0%, var(--cz-primary-ultra-light) 55%, var(--cz-lavande) 100%);
+
+  /* ---------- Typographie ---------- */
+  --cz-police-titre: "Space Grotesk", system-ui, sans-serif;
+  --cz-police-texte: "Plus Jakarta Sans", system-ui, sans-serif;
+  --cz-graisse-titre: 500;            /* --heading-font-weight */
+  --cz-graisse-titre-leger: 400;
+  --cz-graisse-texte: 400;
+  --cz-graisse-bouton: 600;           /* --btn-font-weight */
+  --cz-taille-h1: clamp(2.6rem, 4.6vw, 4rem);   /* 64 px sur l'accueil, 48 px sur les LP */
+  --cz-taille-h2: clamp(2rem, 3.4vw, 3rem);     /* 48 px (36 px pour les sections secondaires) */
+  --cz-taille-h3: 1.3rem;                       /* 20,8 px */
+  --cz-taille-texte: 1rem;                      /* 16 px */
+  --cz-taille-petit: 0.75rem;                   /* 12 px */
+  --cz-interligne-titre: 1.05;                  /* 66,16 / 63,95 px */
+  --cz-interligne-texte: 1.45;                  /* 23,15 / 16 px */
+  --cz-surtitre-espacement: 0.095em;            /* 1,52 px pour 16 px */
+
+  /* ---------- Rayons (automatic.css) ---------- */
+  --cz-rayon-xs: 5.33px;              /* --radius-xs */
+  --cz-rayon-s: 8px;                  /* --radius-s */
+  --cz-rayon-m: 12px;                 /* --radius / --radius-m : cartes */
+  --cz-rayon-l: 18px;                 /* --radius-l */
+  --cz-rayon-carte: 22px;             /* cartes de prestations (style calculé) */
+  --cz-rayon-xl: 27px;                /* --radius-xl */
+  --cz-rayon-xxl: 40.5px;             /* --radius-xxl */
+  --cz-rayon-pilule: 999px;           /* --btn-border-radius : var(--radius-circle) */
+
+  /* ---------- Ombres ---------- */
+  --cz-ombre-carte: 0 10px 25px -5px rgb(0 0 0 / 0.2), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --cz-ombre-douce: 0 10px 24px -16px rgb(17 12 43 / 0.35);
+  --cz-ombre-contour: 0 0 0 1px rgb(17 12 43 / 0.08);
+  --cz-ombre-l: 0 0 60px rgb(0 0 0 / 0.2);      /* --box-shadow-l */
+
+  /* ---------- Verre dépoli (cartes du héros) ---------- */
+  --cz-verre-flou: blur(16px) saturate(180%);
+  --cz-verre-fond: rgb(181 179 255 / 0.1);
+  --cz-verre-bord: rgb(255 255 255 / 0.2);
+
+  /* ---------- Boutons ---------- */
+  --cz-bouton-padding: 12px 24px;     /* 0.75em 1.5em */
+  --cz-bouton-bord: 2px;              /* --btn-outline-border-width */
+  --cz-transition: 0.2s ease;
+
+  /* ---------- Rôles sémantiques (à utiliser dans le reste du site) ---------- */
+  --fond: var(--cz-blanc);
+  --fond-doux: var(--cz-primary-ultra-light);
+  --fond-sombre: var(--cz-base);
+  --texte: var(--cz-texte);
+  --texte-titre: var(--cz-base);
+  --texte-inverse: var(--cz-blanc);
+  --accent: var(--cz-primary);
+  --accent-texte: var(--cz-base-semi-dark); /* violet lisible sur fond blanc (contraste AA) */
+  --trait: var(--cz-trait);
+  --focus: var(--cz-primary-semi-light);
+
+  /* ---------- Matières de la scène 3D (lues par js/scene.js) ---------- */
+  --3d-mur: var(--cz-base-ultra-light);
+  --3d-mur-bas: var(--cz-primary-ultra-light);
+  --3d-sol: var(--cz-base);
+  --3d-sol-reflet: var(--cz-base-dark);
+  --3d-plafond: var(--cz-blanc);
+  --3d-porte: var(--cz-primary);
+  --3d-porte-cadre: var(--cz-base-semi-dark);
+  --3d-plaque: var(--cz-base);
+  --3d-plaque-texte: var(--cz-blanc);
+  --3d-mobilier: var(--cz-blanc);
+  --3d-mobilier-sombre: var(--cz-base-dark);
+  --3d-accent-chaud: var(--cz-lueur-mauve);
+  --3d-lumiere: var(--cz-primary-hover);
+  --3d-lumiere-ambiante: var(--cz-primary-ultra-light);
+  --3d-brouillard: var(--cz-base-ultra-light);
+}
