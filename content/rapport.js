@@ -36,9 +36,7 @@ export const meta = {
   dates: { debut: "2026-11-09", fin: "2026-11-27", texte: "du 9 au 27 novembre 2026" },
   tuteur: { prenom: "Nicolas", role: "fondateur de Codaza" },
   pdf: "rapport-stage-emerik-guichard.pdf",
-  // Logo officiel : déposer le fichier dans assets/ puis écrire ici "assets/logo-codaza.svg".
-  // Tant que ce champ est vide, le site et le PDF écrivent « codaza » dans la police des titres.
-  logo: "",
+  logo: "assets/logo_codaza.svg",
   depot: "Acquisition_Auto (dépôt privé)",
 };
 
