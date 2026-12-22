@@ -113,6 +113,8 @@ La 3D s'inspire des photos des locaux publiées sur codaza.fr (accueil et page �
 | Coin café : tasseaux de bois, étagères, machine à café | Salles 06, 10 et 13, couloir | `--loc-tasseau` |
 | Fresque « Ensemble pour atteindre les sommets du digital » et ses étoiles en relief | Hall, salle 01 et sortie | `--3d-fresque-haut`, `--3d-fresque-bas` (couleurs de la charte) |
 
+Les bois, le sol, le tissu et le relief des murs viennent de photos de matières, et une partie des objets (plantes, canard, fauteuil, meuble bas, horloge…) de modèles 3D numérisés, tous sous licence CC0 : voir `assets/SOURCES-3D.md`. Les baies de serveurs sont modélisées dans `js/serveurs.js`.
+
 La disposition des pièces et le reste du mobilier (baie de serveurs, coffre, bibliothèque…) sont imaginés pour illustrer chaque partie du rapport : ce n'est pas un plan des vrais locaux.
 
 ### Boutons

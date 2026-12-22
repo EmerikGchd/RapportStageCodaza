@@ -36,11 +36,14 @@ Le site est 100 % statique (HTML, CSS, modules JavaScript ES), sans étape de bu
 │   ├── details.js              Aménagement de chaque salle
 │   ├── mobilier.js             Bureaux, chaises, plantes, écrans… modélisés d'après les photos
 │   ├── matieres.js             Matières (parquet, noyer, velours…)
+│   ├── modeles.js              Chargement des modèles 3D numérisés
+│   ├── serveurs.js             Baies de serveurs
 │   ├── ecrans.js               Images des écrans, tableaux, affiches et fresque
 │   ├── fusion.js               Regroupement des objets fixes (performances)
 │   ├── render.js, schemas.js, texte.js   Rendu HTML partagé (site et PDF)
 │   └── print.js                Construction de la version imprimable
 ├── scripts/generer-pdf.mjs     Génération du PDF (Playwright)
+├── scripts/version.mjs         Version anti-cache des fichiers (npm run version:fichiers)
 ├── vendor/three/               Three.js copié dans le dépôt (aucun CDN)
 ├── captures/                   Captures d'écran
 └── package.json                Outils de développement uniquement (PDF)
@@ -80,7 +83,7 @@ npx playwright install chromium
 npm run pdf
 ```
 
-Le script ouvre `print.html` dans Chromium, calcule les numéros de page du sommaire, puis écrit `rapport-stage-emerik-guichard.pdf` à la racine. Pensez à le commiter.
+Le script ouvre `print.html` dans Chromium, calcule les numéros de page du sommaire, puis écrit `rapport-stage-emerik-guichard.pdf` à la racine. Pensez à le commiter. La commande met aussi à jour la version des fichiers dans les pages HTML ; après une modification du CSS ou du JS sans refaire le PDF, lancer `npm run version:fichiers`.
 
 ## Publier avec GitHub Pages
 

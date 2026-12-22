@@ -4,10 +4,11 @@
 import * as THREE from "../vendor/three/three.module.js";
 import { RoundedBoxGeometry } from "../vendor/three/addons/geometries/RoundedBoxGeometry.js";
 import { projeter, hasard } from "./matieres.js";
+import { creerBaie } from "./serveurs.js";
 
 const PI = Math.PI;
 
-export function creerMobilier(m) {
+export function creerMobilier(m, modele, outils) {
   let graine = 0;
   const ombres = (o) => ((o.castShadow = o.receiveShadow = true), o);
   const maille = (geo, nom) => ombres(new THREE.Mesh(geo, typeof nom === "string" ? m(nom) : nom));
@@ -260,28 +261,6 @@ export function creerMobilier(m) {
     g.add(ombre(0.7, 0.85));
     return g;
   }
-  // Baie informatique : serveurs, voyants et câbles.
-  function baie(h = 1.9) {
-    const l = 0.62, p = 0.7, g = groupe(pave("noir", l, 0.05, p, 0, 0.025, 0), pave("noir", l, 0.05, p, 0, h - 0.025, 0), pave("noirMat", l, h, 0.02, 0, h / 2, -p / 2));
-    for (const c of [-1, 1]) g.add(pave("noirMat", 0.02, h, p, c * l / 2, h / 2, 0), pave("noir", 0.04, h, 0.04, c * (l / 2 - 0.03), h / 2, p / 2 - 0.02));
-    const r = hasard(4), vertes = [], violettes = [], fentes = [];
-    for (let i = 0, y = 0.14; y < h - 0.2; i++) {
-      const u = i % 4 === 1 ? 0.13 : i % 5 === 3 ? 0.17 : 0.075;
-      g.add(pave(i % 4 === 1 ? "acier" : "noir", 0.5, u - 0.012, p * 0.8, 0, y + u / 2, 0.02, 0.004));
-      for (let k = 0; k < (u > 0.1 ? 8 : 12); k++) fentes.push([-0.19 + k * 0.026, y + u / 2, p * 0.42 + 0.001]);
-      for (let k = 0; k < 4; k++) (r() < 0.7 ? vertes : violettes).push([0.15 + k * 0.02, y + u / 2 + 0.01, p * 0.42 + 0.003]);
-      y += u + (i % 6 === 5 ? 0.1 : 0.006);
-    }
-    g.add(serie(new THREE.BoxGeometry(0.014, 0.03, 0.002), "noirMat", fentes));
-    const led = new THREE.SphereGeometry(0.0042, 8, 6);
-    const a = serie(led, "ledVerte", vertes), b = serie(led, "ledViolette", violettes);
-    a.castShadow = b.castShadow = false;
-    g.add(a, b);
-    for (let i = 0; i < 5; i++) g.add(tube(i % 2 ? "violet" : "lavande", [[-0.2 + i * 0.03, 0.3 + i * 0.12, 0.32], [-0.26, 0.45 + i * 0.13, 0.37], [-0.24, 0.8 + i * 0.12, 0.36], [-0.16 + i * 0.05, 0.95 + i * 0.14, 0.32]], 0.0045));
-    g.add(ombre(1.05, 1.1, 0, 0, 0.6));
-    g.userData.anim = (t) => (b.visible = Math.sin(t * 7) + Math.sin(t * 11.3) > -0.6);
-    return g;
-  }
   function televiseur(t, l = 1.7) {
     const h = (l * 9) / 16;
     return groupe(pave("noir", l + 0.03, h + 0.03, 0.045, 0, 0, 0.03, 0.006), en(image(t, l, h, { allume: true }), 0, 0, 0.0535));
@@ -322,56 +301,20 @@ export function creerMobilier(m) {
     return g;
   }
   // Grande plante d'intérieur, feuilles larges.
+  // Plantes numérisées : un pachira dans un pot en grès, ou une plante plus basse dans son pot de terre cuite.
   function plante(h = 1.5, graineP = 3) {
-    const r = hasard(graineP), g = pot("gres", 0.19, 0.36), n = 17;
-    const geo = lame(0.2, 0.36, 0.13, 0.15, 10);
-    for (let i = 0; i < n; i++) {
-      const a = i * 2.4 + r() * 0.4, k = 0.35 + (i / n) * 0.65, H = 0.3 + (h - 0.45) * k, R = 0.12 + (1 - k) * 0.3 + r() * 0.1;
-      const x = Math.cos(a) * R, z = Math.sin(a) * R;
-      g.add(tube("feuilleClaire", [[Math.cos(a) * 0.03, 0.3, Math.sin(a) * 0.03], [x * 0.35, H * 0.75, z * 0.35], [x, H, z]], 0.006, 10));
-      const f = maille(geo, "feuille");
-      f.rotation.order = "YXZ";
-      en(f, x, H, z, PI / 2 - a, 0.75 + r() * 0.5, (r() - 0.5) * 0.5).scale.setScalar(0.75 + r() * 0.5);
-      g.add(f);
-    }
-    g.add(ombre(0.8, 0.8, 0, 0, 0.6));
-    return g;
+    if (graineP % 4 === 1) return groupe(en(modele("potted_plant_02", { hauteur: h * 0.62 }), 0, 0, 0, graineP), ombre(0.8, 0.8, 0, 0, 0.6));
+    const p = 0.36;
+    return groupe(en(pot("gres", 0.19, p), 0, 0, 0), en(modele("pachira_aquatica_01", { hauteur: h - p + 0.06, garder: graineP % 2 ? /_c$/ : /_d$/ }), 0, p - 0.06, 0, graineP), ombre(0.8, 0.8, 0, 0, 0.6));
   }
-  function cactus() {
-    const g = groupe(tour("terre", [[0, 0], [0.055, 0], [0.075, 0.09], [0.085, 0.09], [0.085, 0.12], [0.072, 0.12], [0.07, 0.1], [0, 0.1]]));
-    const geo = new THREE.SphereGeometry(0.075, 48, 24), p = geo.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      const k = 1 + 0.07 * Math.cos(Math.atan2(p.getZ(i), p.getX(i)) * 14);
-      p.setXYZ(i, p.getX(i) * k, p.getY(i) * 0.95, p.getZ(i) * k);
-    }
-    geo.computeVertexNormals();
-    g.add(en(maille(geo, "feuilleClaire"), 0, 0.155, 0));
-    const pics = [];
-    for (let i = 0; i < 14; i++) for (let k = 1; k < 8; k++) {
-      const a = (i / 14) * PI * 2, b = (k / 8) * PI, s = Math.sin(b) * 0.083;
-      pics.push([Math.cos(a) * s, 0.155 + Math.cos(b) * 0.078, Math.sin(a) * s, -a, 0, -b]);
-    }
-    g.add(serie(new THREE.ConeGeometry(0.0012, 0.022, 4), "canard", pics));
-    return g;
-  }
-
-  /* ---------- Petits objets ---------- */
+  const cactus = () => modele("potted_plant_04", { hauteur: 0.24 });
   function bouteille() {
     const g = groupe(tour("noir", [[0, 0], [0.034, 0], [0.036, 0.006], [0.036, 0.16], [0.03, 0.19], [0.02, 0.21], [0.02, 0.225], [0, 0.225]]), cyl("acier", 0.021, 0.021, 0.03, 0, 0.24, 0));
     return g;
   }
   const gobelet = () => groupe(tour("velours", [[0, 0], [0.026, 0], [0.035, 0.09], [0.033, 0.09], [0.026, 0.01], [0, 0.01]]), en(cyl("noyer", 0.031, 0.031, 0.002), 0, 0.072, 0));
   const tasse = (nom = "blanc") => groupe(tour(nom, [[0, 0], [0.03, 0], [0.038, 0.02], [0.038, 0.085], [0.035, 0.085], [0.034, 0.015], [0, 0.012]]), en(maille(new THREE.TorusGeometry(0.022, 0.005, 8, 20), nom), 0.043, 0.045, 0), en(cyl("noyer", 0.034, 0.034, 0.002), 0, 0.068, 0));
-  function canard() {
-    const corps = boule("canard", 0.032, 0, 0.026, 0);
-    corps.scale.set(1.15, 0.82, 0.95);
-    const bec = boule("bec", 0.009, 0.041, 0.063, 0, 12);
-    bec.scale.set(1.3, 0.5, 1);
-    const queue = en(maille(new THREE.ConeGeometry(0.013, 0.03, 12), "canard"), -0.038, 0.037, 0, 0, 0, 0.9);
-    const g = groupe(corps, boule("canard", 0.021, 0.018, 0.062, 0), bec, queue);
-    for (const c of [-1, 1]) g.add(boule("noir", 0.003, 0.034, 0.068, c * 0.011, 8));
-    return g;
-  }
+  const canard = () => modele("rubber_duck_toy", { hauteur: 0.1 });
   const feuille = (t, x, y, z, rot = 0) => {
     const o = image(t, 0.21, 0.297);
     o.castShadow = false;
@@ -477,10 +420,12 @@ export function creerMobilier(m) {
     return g;
   }
 
+  const outil = { groupe, en, pave, cyl, tube, serie, ombre };
   return {
+    modele, baie: creerBaie(outil, outils),
     groupe, en, pave, cyl, boule, tour, tube, barre, serie, facettes, image, ombre, etoile, relief,
     bureauNoyer, bureau, tableReunion, fauteuil, chaiseVelours, canape, coussin, tableBasse,
-    moniteur, portable, clavier, souris, sousMain, casque, caisson, baie, televiseur, imprimante,
+    moniteur, portable, clavier, souris, sousMain, casque, caisson, televiseur, imprimante,
     sansevieria, plante, cactus, bouteille, gobelet, tasse, canard, feuille, enveloppe, livres, classeur, lampe, corbeille,
     suspension, machineCafe, tasseaux, etagere, bibliotheque, buffet, radiateur, fenetre, tableauBlanc, cadre, tapis, coffre,
   };

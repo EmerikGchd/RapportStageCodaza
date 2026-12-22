@@ -4,12 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rapport de stage · Emerik Guichard · Codaza (version imprimable)</title>
-  <link rel="stylesheet" href="assets/design-tokens.css">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="css/print.css">
+  <!-- Version des fichiers, mise à jour par `npm run version:fichiers` : évite qu'un navigateur mélange anciens et nouveaux fichiers. -->
+  <script>
+    (function (v, modules) {
+      var c = document.createElement("script"), imports = {};
+      modules.forEach(function (m) { imports["./" + m] = "./" + m + "?v=" + v; });
+      c.type = "importmap";
+      c.textContent = JSON.stringify({ imports: imports });
+      document.head.append(c);
+    })("beeb78db90", ["content/rapport.js","js/details.js","js/ecrans.js","js/fusion.js","js/main.js","js/matieres.js","js/mobilier.js","js/modeles.js","js/print.js","js/render.js","js/scene.js","js/schemas.js","js/serveurs.js","js/texte.js","vendor/three/addons/geometries/RoundedBoxGeometry.js","vendor/three/addons/loaders/GLTFLoader.js","vendor/three/addons/utils/BufferGeometryUtils.js","vendor/three/addons/utils/SkeletonUtils.js","vendor/three/three.core.js","vendor/three/three.module.js"]);
+  </script>
+  <link rel="stylesheet" href="assets/design-tokens.css?v=beeb78db90">
+  <link rel="stylesheet" href="css/site.css?v=beeb78db90">
+  <link rel="stylesheet" href="css/print.css?v=beeb78db90">
 </head>
 <body class="imprimable">
   <div id="document"></div>
-  <script type="module" src="js/print.js"></script>
+  <script type="module" src="js/print.js?v=beeb78db90"></script>
 </body>
 </html>

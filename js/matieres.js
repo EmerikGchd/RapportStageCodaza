@@ -23,7 +23,15 @@ export function toile(l, h, dessiner) {
   return c;
 }
 
-export function creerMatieres({ css, anisotropie = 4, mobile = false }) {
+// Matières photographiées (Poly Haven, CC0), chargées pendant l'écran d'accueil ; en cas d'échec, la version dessinée prend le relais.
+const PHOTOS = ["parquet", "parquet-relief", "parquet-rugosite", "chene", "noyer", "tissu-relief", "mur-relief"];
+export async function chargerPhotos() {
+  const chargeur = new THREE.ImageLoader(), photos = {};
+  await Promise.all(PHOTOS.map((n) => chargeur.loadAsync(new URL(`../assets/matieres/${n}.webp`, import.meta.url).href).then((i) => (photos[n] = i)).catch(() => {})));
+  return photos;
+}
+
+export function creerMatieres({ photos = {},  css, anisotropie = 4, mobile = false }) {
   const token = (nom) => css.getPropertyValue(nom).trim();
   const couleur = (nom) => new THREE.Color().setStyle(token(nom));
   // Nuance d'un token : k < 0 assombrit, k > 0 éclaircit ; `a` = opacité.
@@ -89,19 +97,6 @@ export function creerMatieres({ css, anisotropie = 4, mobile = false }) {
       }
     }
   }), true);
-  // Grain de peinture / de tissu, utilisé comme relief.
-  const grain = (taille, n) => {
-    const t = new THREE.CanvasTexture(toile(taille, taille, (x) => {
-      const im = x.createImageData(taille, taille), r = hasard(n);
-      for (let i = 0; i < im.data.length; i += 4) {
-        im.data[i] = im.data[i + 1] = im.data[i + 2] = 110 + r() * 60;
-        im.data[i + 3] = 255;
-      }
-      x.putImageData(im, 0, 0);
-    }));
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    return t;
-  };
   const resille = () => texture(toile(64, 64, (x) => {
     x.fillStyle = nuance("--loc-noir", 0.1, 1);
     for (let i = 0; i < 64; i += 8) {
@@ -110,25 +105,45 @@ export function creerMatieres({ css, anisotropie = 4, mobile = false }) {
     }
   }), true);
 
+  // Photo répétée ; `teinte` ramène sa couleur moyenne sur celle de la charte.
+  const photo = (nom, { couleurs = false, repete = 1 } = {}) => {
+    const t = new THREE.Texture(photos[nom]);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.setScalar(repete);
+    t.anisotropy = anisotropie;
+    if (couleurs) t.colorSpace = THREE.SRGBColorSpace;
+    t.needsUpdate = true;
+    return t;
+  };
+  const teinte = (nom, token) => {
+    const d = toile(16, 16, (x) => x.drawImage(photos[nom], 0, 0, 16, 16)).getContext("2d").getImageData(0, 0, 16, 16).data, s = new THREE.Color(0, 0, 0), c = new THREE.Color();
+    for (let i = 0; i < d.length; i += 4) s.add(c.setRGB(d[i] / 255, d[i + 1] / 255, d[i + 2] / 255, THREE.SRGBColorSpace));
+    const n = d.length / 4, v = couleur(token);
+    return new THREE.Color((v.r * n) / s.r, (v.g * n) / s.g, (v.b * n) / s.b);
+  };
+  const boisReel = (nom, token, contraste, graine, roughness) => (photos[nom] ? std({ map: photo(nom, { couleurs: true }), color: teinte(nom, token), roughness }) : std({ map: bois(token, contraste, graine), roughness }));
+  const relief = (nom, force, repete) => (photos[nom] && !mobile ? { normalMap: photo(nom, { repete }), normalScale: new THREE.Vector2(force, force) } : {});
+
   const std = (o) => new THREE.MeshStandardMaterial(o);
   const uni = (nom, roughness = 0.6, metalness = 0, plus = {}) => std({ color: couleur(nom), roughness, metalness, ...plus });
   const RECETTES = {
-    mur: () => uni("--loc-mur", 0.92, 0, mobile ? {} : { bumpMap: grain(256, 3), bumpScale: 0.25 }),
+    mur: () => uni("--loc-mur", 0.92, 0, relief("mur-relief", 0.35, 0.5)),
     plafond: () => uni("--loc-plafond", 0.95, 0, { emissive: couleur("--loc-plafond"), emissiveIntensity: 0.34 }),
     blanc: () => uni("--loc-plafond", 0.45),
-    parquet: () => std({ map: parquet(), roughness: 0.42, envMapIntensity: 0.7 }),
-    noyer: () => std({ map: bois("--loc-noyer", 0.5, 11), roughness: 0.45 }),
-    chene: () => std({ map: bois("--loc-chene", 0.28, 12), roughness: 0.5 }),
+    parquet: () => photos.parquet ? std({ map: photo("parquet", { couleurs: true }), color: teinte("parquet", "--loc-parquet"), roughness: photos["parquet-rugosite"] ? 0.8 : 0.42, roughnessMap: photos["parquet-rugosite"] ? photo("parquet-rugosite") : null, ...relief("parquet-relief", 0.8, 1) }) : std({ map: parquet(), roughness: 0.42, envMapIntensity: 0.7 }),
+    noyer: () => boisReel("noyer", "--loc-noyer", 0.5, 11, 0.42),
+    chene: () => boisReel("chene", "--loc-chene", 0.28, 12, 0.5),
     tasseau: () => std({ map: bois("--loc-tasseau", 0.3, 13), roughness: 0.62 }),
     fondTasseau: () => std({ color: couleur("--loc-tasseau").multiplyScalar(0.28), roughness: 0.95 }),
     feutre: () => uni("--loc-noir", 1),
-    velours: () => new THREE.MeshPhysicalMaterial({ color: couleur("--loc-velours"), roughness: 0.85, sheen: 0.7, sheenRoughness: 0.45, sheenColor: couleur("--loc-plafond") }),
-    tissu: () => uni("--cz-primary-light", 0.95, 0, mobile ? {} : { bumpMap: grain(128, 9), bumpScale: 0.6 }),
+    velours: () => new THREE.MeshPhysicalMaterial({ color: couleur("--loc-velours").multiplyScalar(0.72), roughness: 0.9, sheen: 0.25, sheenRoughness: 0.45, sheenColor: couleur("--loc-plafond"), ...relief("tissu-relief", 0.9, 3.7) }),
+    tissu: () => uni("--cz-primary-light", 0.95, 0, relief("tissu-relief", 1, 3.7)),
     laque: () => uni("--loc-laque", 0.16),
     noir: () => uni("--loc-noir", 0.5),
     noirMat: () => uni("--loc-noir", 0.85),
     resille: () => std({ map: resille(), transparent: true, roughness: 0.8, side: THREE.DoubleSide }),
     acier: () => uni("--loc-acier", 0.3, 0.85),
+    tole: () => std({ color: couleur("--loc-noir").lerp(couleur("--loc-acier"), 0.06), roughness: 0.48, metalness: 0.55 }),
     gres: () => uni("--loc-gres", 0.85),
     terre: () => uni("--loc-terre", 0.9),
     terreau: () => uni("--loc-noyer", 1),
@@ -157,7 +172,7 @@ export function creerMatieres({ css, anisotropie = 4, mobile = false }) {
 }
 
 // Échelle réelle des textures, en mètres par répétition.
-const ECHELLES = { parquet: [2, 2], noyer: [1.2, 0.6], chene: [1.2, 0.6], tasseau: [1.2, 0.6] };
+const ECHELLES = { parquet: [1.7, 1.7], noyer: [1.8, 1.8], chene: [1.83, 1.83], tasseau: [1.2, 0.6] };
 
 // Plaque la texture à l'échelle réelle, fil du bois dans la plus grande longueur de chaque face.
 export function projeter(geo, nom, decalage = 0) {

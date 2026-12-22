@@ -49,7 +49,7 @@ export function amenager(id, K, E, { PROF, LARG, HAUT }) {
       c.add(en(K.portable(E.accueil()), 0.45, 1.08, 0, PI - 0.3), en(K.sansevieria(0.8), -0.75, 1.08, 0.05), en(K.bouteille(), 0.02, 1.08, -0.05));
       for (let i = 0; i < 4; i++) c.add(en(K.enveloppe(i * 0.07), -0.3, 1.08 + i * 0.004, 0.12));
       mettre(K.plante(1.7, 5), -1.75, 0, -5.1);
-      mettre(K.chaiseVelours(), -1.45, 0, -2.75, 0.9);
+      mettre(K.groupe(K.modele("modern_arm_chair_01", { hauteur: 0.9 }), K.ombre(1.1, 1.1)), -1.7, 0, -3.3, 1.1);
       mettre(K.plante(1.25, 8), 1.85, 0, -5.2);
     },
     // Photo de la salle de réunion : grande table laquée, chaises beiges, fenêtres et radiateur.
@@ -57,13 +57,17 @@ export function amenager(id, K, E, { PROF, LARG, HAUT }) {
       const t = mettre(K.tableReunion(1.2, 2.3), 0.1, 0, -3.65);
       for (const [x, z, r] of [[-0.85, -3.1, PI / 2], [-0.88, -3.75, PI / 2 + 0.1], [-0.85, -4.4, PI / 2], [1.05, -3.1, -PI / 2 - 0.1], [1.08, -3.75, -PI / 2], [1.05, -4.4, -PI / 2], [0.1, -5.05, 0]]) mettre(K.chaiseVelours(), x, 0, z, r);
       t.add(en(K.portable(E.pipeline()), 0.2, 0.75, 0.1, -0.35), en(K.sansevieria(1.1), -0.16, 0.75, -0.25), en(K.bouteille(), -0.3, 0.75, 0.12), en(K.gobelet(), 0.42, 0.75, -0.55), en(K.feuille(E.page(), 0, 0, 0, 0.2), -0.25, 0.753, 0.7));
+      t.add(en(K.modele("clipboard"), 0.3, 0.75, 0.75, -0.2));
       mettre(K.tableauBlanc(E.planning(), 1.9, 1.1), -LARG / 2 + 0.02, 1.5, -3.9, PI / 2);
     },
     // Baies de serveurs et grand écran du pipeline.
     machines() {
-      mettre(K.baie(1.95), -1.2, 0, F + 0.55, 0.12);
-      mettre(K.baie(1.95), -1.9, 0, F + 0.5, 0.12);
-      mettre(K.televiseur(E.pipeline(), 1.75), 0.35, 1.72, F + 0.01);
+      mettre(K.baie(), -1.0, 0, F + 1.0, 0.2);
+      mettre(K.baie({ variante: 1 }), -1.64, 0, F + 1.13, 0.2);
+      mettre(K.modele("power_box_01", { hauteur: 0.55, mur: true }), 1.75, 1.6, F);
+      mettre(K.modele("security_camera_02", { largeur: 0.13, mur: true }), 1.7, 2.45, F, -0.35);
+      mettre(K.modele("cardboard_box_01"), 1.85, 0, F + 0.5, 0.3);
+      mettre(K.televiseur(E.pipeline(), 1.6), 0.45, 1.72, F + 0.01);
       const b = poste(mettre(K.bureau(1.7, 0.75), 0.4, 0, -4.35), { ecrans: [E.terminal(), E.code()], l: 0.58 });
       b.add(en(K.tasse("violet"), 0.72, 0.75, 0.15), en(K.casque(), -0.72, 0.75, 0.1, 0.5));
       mettre(K.fauteuil(0.5), 1.02, 0, -3.2, PI - 0.95);
@@ -86,6 +90,7 @@ export function amenager(id, K, E, { PROF, LARG, HAUT }) {
       const b = poste(mettre(K.bureau(1.9, 0.82), 0, 0, -3.95), { ecrans: [E.fiche(), E.code()], l: 0.72 });
       b.add(en(K.cactus(), -0.86, 0.75, 0.12), en(K.tasse("lavande"), 0.8, 0.75, 0.2, 0.7), en(K.canard(), 0.62, 0.75, 0.26, -1.2));
       mettre(K.fauteuil(-0.35), 1.02, 0, -3.2, PI - 0.95);
+      b.add(en(K.modele("stationery_supplies", { largeur: 0.26 }), 0.74, 0.75, -0.12, 0.4));
       mettre(K.caisson(), -0.6, 0, -4.0);
       mettre(K.plante(1.6, 4), -1.85, 0, -5.1);
     },
@@ -114,6 +119,7 @@ export function amenager(id, K, E, { PROF, LARG, HAUT }) {
       mettre(K.plante(1.5, 14), -1.75, 0, -5.0);
       mettre(K.fauteuil(0.6), 1.02, 0, -3.2, PI - 0.95);
       mettre(K.corbeille(), 1.45, 0, -4.6);
+      mettre(K.modele("wall_clock", { mur: true }), 1.35, 2.05, F);
     },
     // Imprimante, pré-audits épinglés au mur, relecture sur la table.
     preaudits() {
@@ -154,9 +160,9 @@ export function amenager(id, K, E, { PROF, LARG, HAUT }) {
     },
     // Le tableau de bord sur grand écran, côté salon.
     tableau() {
-      mettre(K.televiseur(E.dashboard(), 2.1), 0, 1.62, F + 0.01);
-      const b = mettre(K.buffet(2.2, 0.45, 0.4), 0, 0, F + 0.24);
-      b.add(en(K.sansevieria(0.9), -0.92, 0.45, 0), en(K.livres(6, 0.2, 12), 0.7, 0.45, 0));
+      mettre(K.televiseur(E.dashboard(), 2.0), 0, 1.72, F + 0.01);
+      const b = mettre(K.groupe(K.modele("modern_wooden_cabinet", { largeur: 2.2 }), K.ombre(2.5, 0.8)), 0, 0, F + 0.26);
+      b.add(en(K.sansevieria(0.9), -0.92, 0.61, 0), en(K.livres(6, 0.2, 12), 0.7, 0.61, 0));
       mettre(K.tapis(2.5, 1.7), 0, 0, -3.9);
       const t = mettre(K.tableBasse(0.4, 0.36), 0.05, 0, -4.0);
       t.add(en(K.tasse("violet"), 0.15, 0.375, 0.12), en(K.portable(E.tableur(), 0.32), -0.08, 0.375, -0.04, 0.4));
@@ -170,6 +176,8 @@ export function amenager(id, K, E, { PROF, LARG, HAUT }) {
       ["README", "Schéma", "Cadrage", "TODO"].forEach((t, i) => bi.add(en(K.classeur(["navy", "violet", "lavande", "navy"][i], E.etiquette(t, 512, 160, true)), -0.8 + i * 0.085, bi.userData.y(2), 0.01)));
       bi.add(en(K.livres(9, 0.27, 6), 0.1, bi.userData.y(2), 0), en(K.livres(10, 0.26, 15), -0.86, bi.userData.y(3), 0), en(K.sansevieria(0.75), 0.5, bi.userData.y(3), 0), en(K.cactus(), -0.5, bi.userData.y(4), 0), en(K.livres(8, 0.25, 18), 0.15, bi.userData.y(4), 0), en(K.livres(7, 0.27, 22), -0.85, bi.userData.y(1), 0), en(K.livres(9, 0.27, 27), 0.1, bi.userData.y(1), 0));
       mettre(K.coffre(), 1.0, 0, F + 0.5, -0.25);
+      mettre(K.modele("cardboard_box_01"), 1.75, 0, F + 0.6, 0.5);
+      mettre(K.modele("wall_clock", { mur: true }), 1.05, 2.0, F);
       const t = mettre(K.bureau(1.5, 0.75), 0.1, 0, -3.8);
       t.add(en(K.portable(E.terminal(), 0.36), 0.3, 0.75, -0.05, -0.25), en(K.classeur("violet", E.etiquette("Passation", 512, 160, true)), -0.6, 0.75, -0.12, 0.35), en(K.feuille(E.page("passation"), 0, 0, 0, 0.1), -0.22, 0.752, 0.1));
       // Trousseau.
@@ -193,13 +201,14 @@ export function amenager(id, K, E, { PROF, LARG, HAUT }) {
       t.add(en(K.gobelet(), 0.12, 0.755, 0.1), en(K.portable(E.maquette(), 0.34), -0.05, 0.755, -0.05, 0.15));
       mettre(K.chaiseVelours(), -0.72, 0, -3.7, 1.7);
       mettre(K.chaiseVelours(), 1.0, 0, -3.7, -1.7);
-      mettre(K.suspension(HAUT, 0.75), 0.15, 0, -3.75);
+      mettre(K.modele("modern_ceiling_lamp_01"), 0.15, HAUT - 0.95, -3.75);
     },
     // Une panne en cours de résolution, avec le canard en plastique des développeurs.
     pannes() {
       const b = poste(mettre(K.bureau(1.9, 0.82), 0, 0, -3.95), { ecrans: [E.erreur(), E.code()], l: 0.72 });
       const c = en(K.canard(), -0.66, 0.75, 0.2, -0.9);
-      c.scale.setScalar(1.7);
+      c.scale.setScalar(1.5);
+      b.add(en(K.modele("circuit_board", { largeur: 0.3 }), -0.86, 0.75, -0.12, 0.5));
       b.add(c, en(K.tasse("blanc"), 0.75, 0.75, 0.1), en(K.tasse("violet"), 0.84, 0.75, 0.22, 2), en(K.gobelet(), 0.63, 0.75, 0.27));
       // Tour ouverte et tournevis.
       const tour = K.groupe(K.pave("noir", 0.02, 0.44, 0.42, -0.1, 0.23, 0), K.pave("noir", 0.22, 0.02, 0.42, 0, 0.01, 0), K.pave("noir", 0.22, 0.02, 0.42, 0, 0.45, 0), K.pave("noirMat", 0.22, 0.44, 0.02, 0, 0.23, -0.2), K.pave("navy", 0.01, 0.3, 0.3, -0.08, 0.27, -0.02), K.pave("acier", 0.14, 0.09, 0.16, 0, 0.07, -0.1), K.pave("noirMat", 0.05, 0.04, 0.26, -0.04, 0.2, 0), en(K.cyl("noirMat", 0.055, 0.055, 0.03), -0.05, 0.33, 0, 0, 0, PI / 2), K.ombre(0.5, 0.7));
@@ -218,8 +227,9 @@ export function amenager(id, K, E, { PROF, LARG, HAUT }) {
       [[-1.15, 4, 12, 31], [0.1, 4, 6, 32], [-1.15, 2, 9, 33], [0.35, 2, 11, 34], [-0.75, 1, 8, 35], [0.1, 1, 10, 36], [-1.15, 0, 12, 37], [0.1, 0, 9, 38]].forEach(([x, k, n, s]) => bi.add(en(K.livres(n, 0.28, s), x, y(k), 0)));
       bi.add(en(K.sansevieria(0.7), 0.85, y(4), 0), en(K.etoile(0.12), 0.75, y(3) + 0.13, 0), en(K.cactus(), -0.35, y(2), 0.02), en(K.tasse("violet"), -1.0, y(1), 0.05));
       mettre(K.tapis(2.2, 1.6), 0, 0, -3.8);
-      mettre(K.canape(1.5), -0.35, 0, -3.95, PI / 2 + 0.35);
-      const t = mettre(K.tableBasse(0.34, 0.4), 0.75, 0, -3.8);
+      mettre(K.canape(1.5), -0.55, 0, -3.95, PI / 2 + 0.35);
+      mettre(K.groupe(K.modele("modern_arm_chair_01", { hauteur: 0.9 }), K.ombre(1.1, 1.1)), 1.35, 0, -4.3, -0.9);
+      const t = mettre(K.tableBasse(0.34, 0.4), 0.55, 0, -3.35);
       t.add(en(K.gobelet(), 0.1, 0.415, -0.1), en(K.feuille(E.page("readme"), 0, 0, 0, 0.3), -0.05, 0.417, 0.06));
     },
     // Le bureau de direction de la photo : noyer, fauteuil résille, bras articulé, fenêtre.

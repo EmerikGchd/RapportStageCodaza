@@ -5,7 +5,8 @@
   "description": "Rapport de stage d'Emerik Guichard chez Codaza : site 3D statique et version PDF.",
   "type": "module",
   "scripts": {
-    "pdf": "node scripts/generer-pdf.mjs",
+    "version:fichiers": "node scripts/version.mjs",
+    "pdf": "node scripts/version.mjs && node scripts/generer-pdf.mjs",
     "serve": "python3 -m http.server 8000"
   },
   "devDependencies": {

@@ -4,8 +4,9 @@
 // Les ombres et le mobilier ne sont calculés qu'à l'ouverture d'une porte : le couloir reste léger.
 
 import * as THREE from "../vendor/three/three.module.js";
-import { creerMatieres, projeter, toile } from "./matieres.js";
+import { chargerPhotos, creerMatieres, projeter, toile } from "./matieres.js";
 import { creerMobilier } from "./mobilier.js";
+import { creerModeles } from "./modeles.js";
 import { creerEcrans } from "./ecrans.js";
 import { amenager, murs } from "./details.js";
 import { fusionner } from "./fusion.js";
@@ -36,9 +37,18 @@ export async function creerScene({ canvas, salles, mobile = false, qualiteFixe =
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false; // les meubles ne bougent pas : une seule passe par salle
 
-  const outils = creerMatieres({ css, mobile, anisotropie: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
+  const photos = await chargerPhotos();
+  const outils = creerMatieres({ photos, css, mobile, anisotropie: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
   const { m, couleur, nuance } = outils;
-  const K = creerMobilier(m);
+  let aRedessiner = true;
+  const { modele, enAttente } = creerModeles({
+    anisotropie: 4,
+    onCharge() { // un modèle vient d'arriver : nouvelle image, nouvelles ombres
+      renderer.shadowMap.needsUpdate = true;
+      aRedessiner = true;
+    },
+  });
+  const K = creerMobilier(m, modele, { ...outils, mobile });
   const E = creerEcrans(outils);
 
   const scene = new THREE.Scene();
@@ -62,10 +72,10 @@ export async function creerScene({ canvas, salles, mobile = false, qualiteFixe =
     plan("--loc-soleil", 4, 1.4, 1.4, 0, 2.9, 0.5, PI / 2, 0);
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(s, 0.03).texture;
-    scene.environmentIntensity = 0.8;
+    scene.environmentIntensity = 0.76;
     pmrem.dispose();
   }
-  scene.add(new THREE.HemisphereLight(couleur("--cz-blanc"), couleur("--loc-mur"), 1.15));
+  scene.add(new THREE.HemisphereLight(couleur("--cz-blanc"), couleur("--loc-parquet"), 0.95));
   // Éclairage général doux, sans ombre : modèle les volumes du couloir.
   const plafonnier = new THREE.DirectionalLight(couleur("--loc-soleil"), 0.7);
   plafonnier.position.set(0.5, 3, 1.2);
@@ -406,7 +416,6 @@ export async function creerScene({ canvas, salles, mobile = false, qualiteFixe =
   let decalage = 0, decalageCible = 0;
   let actif = true, temps = 0;
   const horloge = new THREE.Timer();
-  let aRedessiner = true;
   const pos = new THREE.Vector3(), vise = new THREE.Vector3(), tmp = new THREE.Vector3();
 
   function poseCouloir(sv, outPos, outVise) {
@@ -575,6 +584,7 @@ export async function creerScene({ canvas, salles, mobile = false, qualiteFixe =
     get position() { return s; },
     get dansSalle() { return dansSalle; },
     set cible(v) { cible = entre(v, 0, dernier); },
+    enAttente,
     sauter(v) { s = cible = entre(v, 0, dernier); aRedessiner = true; },
     entrer(i, rapide = false) {
       if (i <= 0) return Promise.resolve();

@@ -7,10 +7,18 @@
   <meta name="description" content="Rapport de stage de BTS SIO SLAM chez Codaza (novembre 2026) : Acquisition_Auto, la prospection automatisée, à visiter en 3D.">
   <link rel="preload" href="assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/design-tokens.css">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="modulepreload" href="js/main.js">
-  <link rel="modulepreload" href="content/rapport.js">
+  <!-- Version des fichiers, mise à jour par `npm run version:fichiers` : évite qu'un navigateur mélange anciens et nouveaux fichiers. -->
+  <script>
+    (function (v, modules) {
+      var c = document.createElement("script"), imports = {};
+      modules.forEach(function (m) { imports["./" + m] = "./" + m + "?v=" + v; });
+      c.type = "importmap";
+      c.textContent = JSON.stringify({ imports: imports });
+      document.head.append(c);
+    })("beeb78db90", ["content/rapport.js","js/details.js","js/ecrans.js","js/fusion.js","js/main.js","js/matieres.js","js/mobilier.js","js/modeles.js","js/print.js","js/render.js","js/scene.js","js/schemas.js","js/serveurs.js","js/texte.js","vendor/three/addons/geometries/RoundedBoxGeometry.js","vendor/three/addons/loaders/GLTFLoader.js","vendor/three/addons/utils/BufferGeometryUtils.js","vendor/three/addons/utils/SkeletonUtils.js","vendor/three/three.core.js","vendor/three/three.module.js"]);
+  </script>
+  <link rel="stylesheet" href="assets/design-tokens.css?v=beeb78db90">
+  <link rel="stylesheet" href="css/site.css?v=beeb78db90">
 </head>
 <body>
   <a class="evitement" href="#simple" id="lien-evitement">Lire la version texte du rapport</a>
@@ -86,6 +94,6 @@
     <p class="noscript">Ce rapport a besoin de JavaScript pour s'afficher. La version PDF est disponible : <a href="rapport-stage-emerik-guichard.pdf">rapport-stage-emerik-guichard.pdf</a>.</p>
   </noscript>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=beeb78db90"></script>
 </body>
 </html>
