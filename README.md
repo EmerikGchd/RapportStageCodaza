@@ -5,7 +5,7 @@ Stage chez **Codaza**, agence digitale à Saint-Étienne, du 9 au 27 novembre 20
 
 Le rapport existe sous deux formes, qui partagent le même contenu :
 
-- **un site 3D** : on avance dans un couloir aux couleurs de Codaza, chaque porte ouvre une salle, c'est-à-dire une partie du rapport. Une version simple en 2D, accessible et légère, est toujours disponible (bouton « Version simple ») ;
+- **un site 3D** : on avance dans des locaux inspirés des photos de l'agence Codaza, chaque porte ouvre une salle, c'est-à-dire une partie du rapport. Une version simple en 2D, accessible et légère, est toujours disponible (bouton « Version simple ») ;
 - **un PDF classique** : [`rapport-stage-emerik-guichard.pdf`](rapport-stage-emerik-guichard.pdf), avec page de garde, sommaire paginé, parties numérotées, en-têtes et pieds de page.
 
 ![Aperçu du site 3D](captures/apercu-site.png)
@@ -32,8 +32,12 @@ Le site est 100 % statique (HTML, CSS, modules JavaScript ES), sans étape de bu
 │   └── print.css               Mise en page A4 du PDF
 ├── js/
 │   ├── main.js                 Démarrage, modes 3D / simple, plan, navigation
-│   ├── scene.js                Couloir et salles en Three.js
-│   ├── details.js              Objets propres à chaque salle
+│   ├── scene.js                Couloir, portes, salles, lumière et caméra (Three.js)
+│   ├── details.js              Aménagement de chaque salle
+│   ├── mobilier.js             Bureaux, chaises, plantes, écrans… modélisés d'après les photos
+│   ├── matieres.js             Matières (parquet, noyer, velours…)
+│   ├── ecrans.js               Images des écrans, tableaux, affiches et fresque
+│   ├── fusion.js               Regroupement des objets fixes (performances)
 │   ├── render.js, schemas.js, texte.js   Rendu HTML partagé (site et PDF)
 │   └── print.js                Construction de la version imprimable
 ├── scripts/generer-pdf.mjs     Génération du PDF (Playwright)

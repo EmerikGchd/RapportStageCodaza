@@ -97,18 +97,23 @@ Les fichiers de polices du rapport ne sont **pas** copiés de codaza.fr : ce son
 
 ### Voiles translucides
 
-`--cz-voile-blanc` (blanc à 72 %), `--cz-voile-blanc-fort` (blanc à 86 %), `--cz-voile-nuit` (`#110C2B` à 45 %), `--cz-voile-nuit-fort` (`#110C2B` à 62 %) et `--cz-voile-violet` (`#827DFF` à 16 %) : ce sont des couleurs de la palette avec de la transparence. Elles servent aux cartes posées sur la scène 3D, à la barre du haut, au héros sombre et au fond du plan. Elles reprennent le principe des cartes en verre du héros de codaza.fr.
+`--cz-voile-blanc` (blanc à 72 %), `--cz-voile-blanc-fort` (blanc à 86 %), `--cz-voile-nuit` (`#110C2B` à 45 %) et `--cz-voile-violet` (`#827DFF` à 16 %) : des couleurs de la palette avec de la transparence, pour les cartes et la barre posées sur la scène 3D et le fond du plan. Elles reprennent les cartes en verre du héros de codaza.fr.
 
-Les ombres lumineuses `--cz-ombre-neon` (lueur `#827DFF`) et `--cz-ombre-neon-mauve` (lueur `#D283FF`) prolongent le halo de la section sombre des pages /lp/ sur les boutons et les cartes de chiffres.
+### Matières de la scène 3D : les locaux
 
-### Matières de la scène 3D
+La 3D s'inspire des photos des locaux publiées sur codaza.fr (accueil et page « L'agence », relevées le 22/12/2026). Les photos servent de référence : elles ne sont pas copiées dans le dépôt. Les teintes `--loc-*` ont été relevées à la pipette, puis ajustées à l'œil pour corriger la balance des blancs et l'exposition.
 
-Les variables `--3d-*` (fin de `design-tokens.css`) ne créent aucune couleur : chacune pointe vers une couleur ci-dessus. `js/scene.js` les lit au chargement.
+| Ce qu'on voit sur les photos | Dans la 3D | Variables |
+|---|---|---|
+| Murs crème, plafond et fenêtres PVC blancs, radiateurs, vue sur des immeubles clairs et des toits de tuiles | Couloir et salles, vue dessinée par la fenêtre | `--loc-mur`, `--loc-plafond`, `--loc-ciel`, `--loc-tuile` |
+| Parquet clair | Sol | `--loc-parquet` |
+| Salle de réunion : table laquée, chaises beiges à cannelures, plante en pot gris, gourde noire | Salle 02 | `--loc-laque`, `--loc-velours`, `--loc-gres` |
+| Bureau en noyer à pieds inclinés, fauteuil noir en résille, bras d'écran | Salles 10 et 16 | `--loc-noyer`, `--loc-noir`, `--loc-acier` |
+| Bureaux des développeurs : plateau clair, caissons noirs, cactus, canard en plastique | Salles 03 à 09, 12 et 14 | `--loc-chene`, `--loc-terre`, `--loc-canard` |
+| Coin café : tasseaux de bois, étagères, machine à café | Salles 06, 10 et 13, couloir | `--loc-tasseau` |
+| Fresque « Ensemble pour atteindre les sommets du digital » et ses étoiles en relief | Hall, salle 01 et sortie | `--3d-fresque-haut`, `--3d-fresque-bas` (couleurs de la charte) |
 
-- **Couloir de nuit** (la section sombre de codaza.fr) : murs `#281C63`, soubassement, sol et plafond navy `#110C2B`, reflets du sol `#040080`, brouillard `#110C2B`.
-- **Néons** : lignes et tubes `#827DFF`, version vive `#D3D1FF`, traverses et porte la plus proche `#D283FF`, touches `#FFEEFF`, halo du fond `#631ED8`. Un léger bloom (post-traitement Three.js) les fait rayonner sur ordinateur.
-- **Salles claires** (les sections blanches du site) : murs `#EDEBF9`, soubassement `#E6E5FF`, sol `#D3D1FF`, plafond blanc ; au fond, un halo mauve et le grand numéro de salle en contour, comme les gros chiffres en filigrane de codaza.fr.
-- **Portes et plaques** : portes `#827DFF`, cadres néon, plaques navy avec texte blanc, affiche « chiffre clé » près de chaque porte.
+La disposition des pièces et le reste du mobilier (baie de serveurs, coffre, bibliothèque…) sont imaginés pour illustrer chaque partie du rapport : ce n'est pas un plan des vrais locaux.
 
 ### Boutons
 
