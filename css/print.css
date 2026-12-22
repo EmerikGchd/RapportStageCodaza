@@ -68,7 +68,7 @@ body.imprimable {
   break-after: page;
 }
 .garde-marque { font-size: 22pt; }
-.garde-logo { height: 12mm; width: auto; align-self: flex-start; }
+.garde-logo { height: 14mm; width: auto; align-self: flex-start; box-sizing: border-box; padding: 4mm 6mm; background: var(--cz-blanc); border-radius: var(--cz-rayon-pilule); }
 .garde-centre { margin: auto 0; }
 .garde h1 { font-size: 30pt; line-height: 1.1; margin: 4mm 0 6mm; max-width: 150mm; }
 .garde .accroche { font-size: 13pt; max-width: 140mm; }
