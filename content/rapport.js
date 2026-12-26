@@ -29,7 +29,7 @@ export const meta = {
   auteur: { prenom: "Emerik", nom: "Guichard" },
   formation: "BTS SIO, option SLAM (Solutions logicielles et applications métiers), 2e année",
   etablissement: "Lycée George Brassens",
-  etablissementVille: "Rive-De-Gier",
+  etablissementVille: "Rive-de-Gier",
   session: "2027",
   entreprise: "Codaza",
   entrepriseDescription: "agence digitale, Saint-Étienne",
@@ -129,7 +129,7 @@ export const salles = [
         ],
       },
       { type: "texte", contenu: "Codaza a des locaux à Saint-Étienne et à Paris, et se présente comme une équipe certifiée experte WordPress. Ses valeurs affichées : **sportivité, réactivité, proximité et qualité**. L'équipe compte six personnes sur la page « L'agence » du site." },
-      { type: "texte", contenu: "[À COMPLÉTER : date de création de Codaza, forme juridique, principaux clients ou secteurs, chiffre d'affaires si tu peux le citer]" },
+      { type: "texte", contenu: "Côté juridique, Codaza est une **SARL** créée le **15 mars 2022**, dont le siège est à Saint-Étienne. Son activité déclarée est la programmation informatique (code NAF 62.01Z), avec 3 à 5 salariés déclarés en 2024 (source : Annuaire des entreprises, consulté le 26/12/2026). Ses cas clients couvrent des secteurs variés : artisanat, immobilier, e-commerce, restauration, industrie, services, sport ou encore médical." },
       { type: "intertitre", texte: "L'organigramme" },
       { type: "schema", ref: "organigramme" },
       { type: "texte", contenu: "Pour ma mission, j'ai surtout travaillé avec **Nicolas**, mon tuteur, qui validait chaque décision ; **Emeric**, avec qui j'ai défini les métiers cibles et les seuils de capacité ; et **Louis**, qui a relu le design des pré-audits. L'agence est aussi le client de l'outil : c'est elle qui l'utilisera pour trouver de nouveaux prospects." },
@@ -294,7 +294,7 @@ export const salles = [
         note: "Valeurs d'illustration calculées avec les vrais poids du score ; l'entreprise n'existe pas.",
       },
       { type: "intertitre", texte: "Résultat" },
-      { type: "texte", contenu: "L'étape 3 du planning a été terminée le 17/11 : base dédoublonnée, contrôle du Sheet sans bloquant, 139 fiches passées en « appel » (fiches avec téléphone mais sans email). Les seuils de capacité (CA minimal, résultat, « beaucoup d'avis ») ont des valeurs provisoires dans l'onglet `settings`. [À COMPLÉTER : valeurs finales des seuils fixées avec Emeric, si elles l'ont été après le stage]" },
+      { type: "texte", contenu: "L'étape 3 du planning a été terminée le 17/11 : base dédoublonnée, contrôle du Sheet sans bloquant, 139 fiches passées en « appel » (fiches avec téléphone mais sans email). Les seuils de capacité (CA minimal, résultat, « beaucoup d'avis ») ont des valeurs provisoires dans l'onglet `settings`. À la fin du stage, ils restaient à finaliser avec Emeric." },
     ],
   },
 
@@ -462,7 +462,7 @@ export const salles = [
         ],
       },
       { type: "intertitre", texte: "Résultat" },
-      { type: "texte", contenu: "Test réel du 26/11 sur une adresse de test : un premier mail, une relance dans le même fil et une alerte interne reçus, copies dans « Envoyés », synchronisation correcte. Le cron d'envoi n'a volontairement **pas** été installé pendant le stage : il le sera après la validation complète par Codaza. [À COMPLÉTER : premiers envois réels après le stage, si l'outil est en service]" },
+      { type: "texte", contenu: "Test réel du 26/11 : premier mail, relance dans le même fil et alerte interne reçus, copies dans « Envoyés », synchronisation correcte. L'envoi automatique reste **désactivé** jusqu'à la validation par Codaza." },
     ],
   },
 
@@ -528,7 +528,7 @@ export const salles = [
         ],
       },
       { type: "intertitre", texte: "Résultat" },
-      { type: "texte", contenu: "Le tableau de bord a révélé un vrai problème : le stock affichait 197 prospects « envoyables » alors qu'un seul l'était réellement (voir la salle des pannes). [À COMPLÉTER : capture anonymisée du tableau de bord, si tu veux l'ajouter]" },
+      { type: "texte", contenu: "Le tableau de bord a révélé un vrai problème : le stock affichait 197 prospects « envoyables » alors qu'un seul l'était réellement (voir la salle des pannes)." },
     ],
   },
 
@@ -552,7 +552,7 @@ export const salles = [
         ],
       },
       { type: "intertitre", texte: "Résultat" },
-      { type: "texte", contenu: "Répétition réelle de la démo le 26/11 : 13 minutes, 2,21 $. Démo présentée à Nicolas le 27/11. [À COMPLÉTER : déroulé et retours de la démo du 27/11]" },
+      { type: "texte", contenu: "Répétition réelle de la démo le 26/11 : 13 minutes, 2,21 $. Démo présentée à Nicolas le 27/11. Elle s'est déroulée comme prévu, sans aucun problème, et Nicolas a trouvé le résultat très bien. Il restait à brancher l'outil sur les vrais comptes de l'agence, à commencer par son HubSpot." },
     ],
   },
 
@@ -568,7 +568,7 @@ export const salles = [
       { type: "intertitre", texte: "Vérifier sur l'accueil et les mentions légales" },
       { type: "texte", contenu: "Un domaine qui existe n'est pas forcément le bon : un homonyme dans un autre département, un domaine parqué, un annuaire… J'ai donc décidé de chercher sur l'accueil et les **mentions légales** des preuves objectives : le **SIREN** de l'entreprise (vérifié par la clé de Luhn, en ignorant ceux des hébergeurs et agences web) ou son **numéro de téléphone** Google. Seule une de ces deux preuves donne le verdict `confirmé` et le déplacement automatique." },
       { type: "intertitre", texte: "Comparer Haiku, Sonnet et Opus" },
-      { type: "texte", contenu: "Plutôt que de choisir le modèle « au feeling », j'ai écrit `audit:compare` : les mêmes fiches passent par Claude Haiku, Sonnet et Opus, avec le même prompt et les mêmes garde-fous, et une page affiche côte à côte, pour chaque modèle, le statut, le nombre de tentatives, les garde-fous déclenchés, le coût et les textes. Le test réel du 18/11 a donné 12 générations sur 12 acceptées du premier coup, et Opus est resté le modèle par défaut des pré-audits. Pour des tâches plus simples, j'ai gardé Sonnet (recherche d'emails, note UI). [À COMPLÉTER : ce qui t'a fait préférer Opus en relisant la comparaison]" },
+      { type: "texte", contenu: "Plutôt que de choisir le modèle « au feeling », j'ai écrit `audit:compare` : les mêmes fiches passent par Claude Haiku, Sonnet et Opus, avec le même prompt et les mêmes garde-fous, et une page affiche côte à côte, pour chaque modèle, le statut, le nombre de tentatives, les garde-fous déclenchés, le coût et les textes. Le test réel du 18/11 a donné 12 générations sur 12 acceptées du premier coup, et Opus est resté le modèle par défaut des pré-audits. Pour des tâches plus simples, j'ai gardé Sonnet (recherche d'emails, note UI). En relisant la comparaison, j'ai préféré Opus : pour un écart de coût minime avec Sonnet, ses informations et ses choix étaient bien plus pertinents, avec moins d'erreurs." },
       { type: "intertitre", texte: "Une note UI calibrée sur mes propres notes" },
       { type: "texte", contenu: "Pour les sites perfectibles, Claude note le premier écran sur 10 à partir de deux captures (ordinateur 1440 px et téléphone 390 px), selon 5 critères et du point de vue d'un client pressé. Pour savoir si on pouvait s'y fier, j'ai **noté moi-même 15 sites** et comparé. La première grille était trop indulgente ; la v2, plus stricte, est bien plus proche de mes notes. Le seuil retenu : un site noté **5 ou moins** est éligible au pré-audit « avec site »." },
       {
@@ -717,7 +717,7 @@ export const salles = [
           "Import des scénarios Make sur le compte de l'agence (plan Core) et redéploiement du tableau de bord.",
           "Certificat HTTPS du sous-domaine des pré-audits, puis premiers envois avec la montée progressive.",
           "Seuils de capacité à finaliser avec Emeric ; suivi des ouvertures et des clics à repenser (le SMTP ne les mesure pas).",
-          "[À COMPLÉTER : ce qui a été fait depuis la fin du stage]",
+          "Depuis la fin du stage : Codaza a repris le projet le 17 décembre 2026. Je n'en connais pas encore l'avancement ; je ferai le point lors du séminaire organisé par l'agence le 13 janvier 2027.",
         ],
       },
     ],
@@ -733,7 +733,7 @@ export const salles = [
     blocs: [
       { type: "telechargement" },
       { type: "intertitre", texte: "Remerciements" },
-      { type: "texte", contenu: "Je remercie **Nicolas**, mon tuteur, pour sa confiance, sa disponibilité et ses décisions toujours claires ; **Emeric**, pour son aide sur les métiers cibles et la capacité des prospects ; **Louis**, pour ses retours précis sur le design des pré-audits ; et toute l'équipe de Codaza pour son accueil. Merci aussi à l'équipe pédagogique du lycée George Brassens. [À COMPLÉTER : noms des professeurs à remercier]" },
+      { type: "texte", contenu: "Je remercie **Nicolas**, mon tuteur, pour sa confiance, sa disponibilité et ses décisions toujours claires ; **Emeric**, pour son aide sur les métiers cibles et la capacité des prospects ; **Louis**, pour ses retours précis sur le design des pré-audits ; et toute l'équipe de Codaza pour son accueil." },
     ],
   },
 ];
