@@ -181,3 +181,6 @@ a { color: inherit; text-decoration: none; }
 }
 .imprimable .chiffre-valeur { color: var(--cz-primary-dark); }
 .imprimable .garde h1 { color: var(--cz-blanc); }
+
+/* Paragraphes qui se suivent. */
+.salle-corps p + p, .salle-corps .chiffres + p { margin-top: 2mm; }

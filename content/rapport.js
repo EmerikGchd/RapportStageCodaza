@@ -609,7 +609,7 @@ export const salles = [
           {
             titre: "Le tri partiel qui a désaligné le Sheet",
             date: "16/11",
-            probleme: "Après un tri dans l'onglet des fiches avec site, les valeurs de certaines colonnes ne correspondaient plus à la bonne entreprise : la réévaluation des exclusions listait 285 lignes « à revoir » sur 434. [À VÉRIFIER : ton souvenir parle d'environ 320 lignes désalignées ; le dépôt garde la trace de 285 lignes « à revoir »]",
+            probleme: "Après un tri dans l'onglet des fiches avec site, les valeurs de certaines colonnes ne correspondaient plus à la bonne entreprise : environ 320 lignes étaient désalignées, et la réévaluation des exclusions listait 285 lignes « à revoir » sur 434.",
             cause: "Le tri avait été fait sur une **plage partielle** (filtre A1:AF, sans les dernières colonnes) : une partie de chaque ligne a bougé, pas le reste.",
             solution: "`sheet:repair` remet les colonnes calculées en accord avec le cache, sans aucune requête. Puis, en prévention : `sheet:check` (lecture seule) recalcule ce que chaque ligne devrait contenir, un **contrôle bloquant avant chaque écriture**, un filtre étendu automatiquement à tout l'onglet, et la règle documentée « jamais de tri sur une plage partielle, utiliser les vues filtrées ».",
             lecon: "Un tableur partagé n'est pas une base de données : il faut des contrôles d'intégrité automatiques, et des caches qui permettent de reconstruire les données.",
@@ -699,7 +699,10 @@ export const salles = [
       { type: "intertitre", texte: "Bilan professionnel" },
       { type: "texte", contenu: "En trois semaines, j'ai conçu et livré un outil complet, de la collecte des données à la synchronisation avec le CRM, utilisé dans un vrai contexte d'agence. J'ai appris à travailler avec des API payantes en maîtrisant les coûts (caches, dry-run, plafonds), à faire valider chaque choix sensible par mon tuteur, et à respecter un cadre juridique (RGPD, CNIL) qui a souvent orienté l'architecture. J'ai aussi appris à intégrer un modèle d'IA dans un programme de façon fiable : prompt versionné, sortie en JSON strict, garde-fous dans le code, mesure des coûts et étalonnage." },
       { type: "intertitre", texte: "Bilan personnel" },
-      { type: "texte", contenu: "[À COMPLÉTER : ton ressenti personnel : ce qui t'a plu, ce qui a été difficile, ce que ce stage change pour ton projet professionnel (poursuite d'études, alternance, métier visé)]" },
+      { type: "texte", contenu: "Ce qui m'a le plus plu, c'est l'**autonomie** qu'on m'a laissée, et surtout l'ambiance au sein de Codaza." },
+      { type: "texte", contenu: "Le moment le plus dur a été celui où les choses ont cessé de marcher alors que le temps devenait serré, avec les refus de Brevo puis de Mailjet (voir la salle des pannes)." },
+      { type: "texte", contenu: "Ma plus grande fierté, c'est que l'outil soit fonctionnel, et que nous ayons pu améliorer l'idée de base, en la complexifiant un peu, pour obtenir des résultats plus précis." },
+      { type: "texte", contenu: "Ce stage m'a aussi ouvert les yeux et conforté dans mon **projet entrepreneurial**. Après mon BTS, je veux continuer à développer mes propres projets, avec l'objectif de travailler un jour à mon compte, dans ma propre entreprise." },
       { type: "intertitre", texte: "Une passation sécurisée" },
       {
         type: "liste",
