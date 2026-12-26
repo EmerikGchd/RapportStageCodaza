@@ -462,7 +462,7 @@ export const salles = [
         ],
       },
       { type: "intertitre", texte: "Résultat" },
-      { type: "texte", contenu: "Test réel du 26/11 : premier mail, relance dans le même fil et alerte interne reçus, copies dans « Envoyés », synchronisation correcte. Pendant le stage, l'envoi automatique n'a volontairement **pas** été activé." },
+      { type: "texte", contenu: "Test réel du 26/11 : premier mail, relance dans le même fil et alerte interne reçus, copies dans « Envoyés », synchronisation correcte. L'envoi automatique n'a **pas** été activé pendant le stage." },
     ],
   },
 
